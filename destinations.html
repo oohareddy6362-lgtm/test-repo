@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - Jharkhand Tourism</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .destinations-hero {
+            background: linear-gradient(135deg, #2D5A27, #4A7C59);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+        
+        .destination-filter {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 1000px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            border: 2px solid #e9ecef;
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .filter-btn.active {
+            background: #2D5A27;
+            color: white;
+            border-color: #2D5A27;
+        }
+        
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .destination-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .destination-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .destination-image {
+            height: 250px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .destination-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .destination-card:hover .destination-image img {
+            transform: scale(1.05);
+        }
+        
+        .destination-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(45, 90, 39, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .destination-card:hover .destination-overlay {
+            opacity: 1;
+        }
+        
+        .destination-content {
+            padding: 1.5rem;
+        }
+        
+        .destination-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0;
+        }
+        
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .stars {
+            color: #ffc107;
+        }
+        
+        .destination-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .destination-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1px solid #e9ecef;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .action-btn:hover {
+            background: #2D5A27;
+            color: white;
+        }
+        
+        .destination-details {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .attractions-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .attraction-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .attraction-item i {
+            font-size: 2rem;
+            color: #4A7C59;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-mountain"></i>
+                <span>Jharkhand Tourism</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destinations.html" class="active">Destinations</a></li>
+                <li><a href="itinerary.html">Itinerary</a></li>
+                <li><a href="experiences.html">Experiences</a></li>
+                <li><a href="attractions.html">Attractions</a></li>
+                <li><a href="seasonal-guide.html">Seasonal Guide</a></li>
+                <li><a href="explore.html">Explore</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="destinations-hero">
+        <div class="container">
+            <h1 class="hero-title">Explore Jharkhand</h1>
+            <p class="hero-subtitle">Discover the diverse destinations of Jharkhand - from bustling cities to serene natural wonders</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <div class="container">
+        <div class="destination-filter">
+            <h3>Filter Destinations</h3>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Destinations</button>
+                <button class="filter-btn" data-filter="nature">Nature & Wildlife</button>
+                <button class="filter-btn" data-filter="culture">Culture & Heritage</button>
+                <button class="filter-btn" data-filter="adventure">Adventure & Sports</button>
+                <button class="filter-btn" data-filter="spiritual">Spiritual & Religious</button>
+            </div>
+        </div>
+
+        <!-- Destinations Grid -->
+        <div class="destinations-grid" id="destinationsGrid">
+            <!-- Ranchi -->
+            <div class="destination-card" data-category="culture nature">
+                <div class="destination-image">
+                    <img src="https://galgotiastimes.com/wp-content/uploads/2025/02/10-Places-to-visit-in-Ranchi.webp" alt="Ranchi">
+                    <div class="destination-overlay">
+                        <button class="btn btn-outline" onclick="showDestinationDetails('ranchi')">Explore AR/VR</button>
+                    </div>
+                </div>
+                <div class="destination-content">
+                    <h3>Ranchi</h3>
+                    <p>Capital city known for waterfalls, tribal heritage, and pleasant climate</p>
+                    
+                    <div class="destination-meta">
+                        <div class="rating">
+                            <div class="stars">★★★★★</div>
+                            <span>4.8 (2,341 reviews)</span>
+                        </div>
+                        <span class="price">From ₹1,500/day</span>
+                    </div>
+                    
+                    <div class="destination-tags">
+                        <span class="tag">Waterfalls</span>
+                        <span class="tag">Tribal Culture</span>
+                        <span class="tag">Hill Station</span>
+                    </div>
+                    
+                    <div class="destination-actions">
+                        <button class="action-btn" onclick="planVisit('ranchi')">
+                            <i class="fas fa-calendar-plus"></i> Plan Visit
+                        </button>
+                        <button class="action-btn" onclick="showAR('ranchi')">
+                            <i class="fas fa-vr-cardboard"></i> AR View
+                        </button>
+                        <button class="action-btn" onclick="addToItinerary('ranchi')">
+                            <i class="fas fa-plus"></i> Add to Trip
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jamshedpur -->
+            <div class="destination-card" data-category="culture adventure">
+                <div class="destination-image">
+                    <img src="https://blog-img-dev.s3.ap-south-1.amazonaws.com/blog/wp-content/uploads/2025/06/Places-To-Visit-Near-Jamshedpur-Within-200-Km-Cover-Image-840x425.jpg" alt="Jamshedpur">
+                    <div class="destination-overlay">
+                        <button class="btn btn-outline" onclick="showDestinationDetails('jamshedpur')">Explore AR/VR</button>
+                    </div>
+                </div>
+                <div class="destination-content">
+                    <h3>Jamshedpur</h3>
+                    <p>Steel city with industrial heritage, beautiful parks, and modern amenities</p>
+                    
+                    <div class="destination-meta">
+                        <div class="rating">
+                            <div class="stars">★★★★☆</div>
+                            <span>4.6 (1,892 reviews)</span>
+                        </div>
+                        <span class="price">From ₹1,200/day</span>
+                    </div>
+                    
+                    <div class="destination-tags">
+                        <span class="tag">Industrial Heritage</span>
+                        <span class="tag">Parks</span>
+                        <span class="tag">Modern City</span>
+                    </div>
+                    
+                    <div class="destination-actions">
+                        <button class="action-btn" onclick="planVisit('jamshedpur')">
+                            <i class="fas fa-calendar-plus"></i> Plan Visit
+                        </button>
+                        <button class="action-btn" onclick="showAR('jamshedpur')">
+                            <i class="fas fa-vr-cardboard"></i> AR View
+                        </button>
+                        <button class="action-btn" onclick="addToItinerary('jamshedpur')">
+                            <i class="fas fa-plus"></i> Add to Trip
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hazaribagh -->
+            <div class="destination-card" data-category="nature adventure">
+                <div class="destination-image">
+                    <img src="https://i.pinimg.com/736x/9e/52/8b/9e528b160b3815777122f25bc5075740.jpg" alt="Hazaribagh">
+                    <div class="destination-overlay">
+                        <button class="btn btn-outline" onclick="showDestinationDetails('hazaribagh')">Explore AR/VR</button>
+                    </div>
+                </div>
+                <div class="destination-content">
+                    <h3>Hazaribagh</h3>
+                    <p>Hill station with wildlife sanctuary, ancient temples, and scenic beauty</p>
+                    
+                    <div class="destination-meta">
+                        <div class="rating">
+                            <div class="stars">★★★★★</div>
+                            <span>4.7 (1,654 reviews)</span>
+                        </div>
+                        <span class="price">From ₹1,800/day</span>
+                    </div>
+                    
+                    <div class="destination-tags">
+                        <span class="tag">Wildlife</span>
+                        <span class="tag">Hill Station</span>
+                        <span class="tag">Temples</span>
+                    </div>
+                    
+                    <div class="destination-actions">
+                        <button class="action-btn" onclick="planVisit('hazaribagh')">
+                            <i class="fas fa-calendar-plus"></i> Plan Visit
+                        </button>
+                        <button class="action-btn" onclick="showAR('hazaribagh')">
+                            <i class="fas fa-vr-cardboard"></i> AR View
+                        </button>
+                        <button class="action-btn" onclick="addToItinerary('hazaribagh')">
+                            <i class="fas fa-plus"></i> Add to Trip
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Giridih -->
+            <div class="destination-card" data-category="spiritual nature">
+                <div class="destination-image">
+                    <img src="https://thumbs.dreamstime.com/b/temple-made-marble-situated-giridih-jharkhand-india-temple-made-marble-situated-giridih-jharkhand-india-348487627.jpg" alt="Giridih">
+                    <div class="destination-overlay">
+                        <button class="btn btn-outline" onclick="showDestinationDetails('giridih')">Explore AR/VR</button>
+                    </div>
+                </div>
+                <div class="destination-content">
+                    <h3>Giridih</h3>
+                    <p>Scenic hills with waterfalls, religious significance, and Jain temples</p>
+                    
+                    <div class="destination-meta">
+                        <div class="rating">
+                            <div class="stars">★★★★☆</div>
+                            <span>4.5 (1,234 reviews)</span>
+                        </div>
+                        <span class="price">From ₹1,300/day</span>
+                    </div>
+                    
+                    <div class="destination-tags">
+                        <span class="tag">Waterfalls</span>
+                        <span class="tag">Religious</span>
+                        <span class="tag">Scenic Hills</span>
+                    </div>
+                    
+                    <div class="destination-actions">
+                        <button class="action-btn" onclick="planVisit('giridih')">
+                            <i class="fas fa-calendar-plus"></i> Plan Visit
+                        </button>
+                        <button class="action-btn" onclick="showAR('giridih')">
+                            <i class="fas fa-vr-cardboard"></i> AR View
+                        </button>
+                        <button class="action-btn" onclick="addToItinerary('giridih')">
+                            <i class="fas fa-plus"></i> Add to Trip
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bokaro -->
+            <div class="destination-card" data-category="culture adventure">
+                <div class="destination-image">
+                    <img src="https://content.jdmagicbox.com/comp/bokaro/j4/9999p6542.6542.180101093249.i1j4/catalogue/tenughat-dam-tenughat-dam-bokaro-tourist-attraction-gxeb0wwd3m.jpg" alt="Bokaro">
+                    <div class="destination-overlay">
+                        <button class="btn btn-outline" onclick="showDestinationDetails('bokaro')">Explore AR/VR</button>
+                    </div>
+                </div>
+                <div class="destination-content">
+                    <h3>Bokaro</h3>
+                    <p>Industrial city with steel plant tours, cultural sites, and modern facilities</p>
+                    
+                    <div class="destination-meta">
+                        <div class="rating">
+                            <div class="stars">★★★★☆</div>
+                            <span>4.3 (987 reviews)</span>
+                        </div>
+                        <span class="price">From ₹1,000/day</span>
+                    </div>
+                    
+                    <div class="destination-tags">
+                        <span class="tag">Industrial Tour</span>
+                        <span class="tag">Cultural Sites</span>
+                        <span class="tag">Modern City</span>
+                    </div>
+                    
+                    <div class="destination-actions">
+                        <button class="action-btn" onclick="planVisit('bokaro')">
+                            <i class="fas fa-calendar-plus"></i> Plan Visit
+                        </button>
+                        <button class="action-btn" onclick="showAR('bokaro')">
+                            <i class="fas fa-vr-cardboard"></i> AR View
+                        </button>
+                        <button class="action-btn" onclick="addToItinerary('bokaro')">
+                            <i class="fas fa-plus"></i> Add to Trip
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dhanbad -->
+            <div class="destination-card" data-category="culture nature">
+                <div class="destination-image">
+                    <img src="https://thumbs.dreamstime.com/b/ancient-ruins-located-katrash-dhanbad-jharkhand-india-ancient-ruins-located-katrash-dhanbad-jharkhand-india-362115552.jpg" alt="Dhanbad">
+                    <div class="destination-overlay">
+                        <button class="btn btn-outline" onclick="showDestinationDetails('dhanbad')">Explore AR/VR</button>
+                    </div>
+                </div>
+                <div class="destination-content">
+                    <h3>Dhanbad</h3>
+                    <p>Coal capital with mining heritage, cultural diversity, and natural attractions</p>
+                    
+                    <div class="destination-meta">
+                        <div class="rating">
+                            <div class="stars">★★★★☆</div>
+                            <span>4.2 (1,156 reviews)</span>
+                        </div>
+                        <span class="price">From ₹1,100/day</span>
+                    </div>
+                    
+                    <div class="destination-tags">
+                        <span class="tag">Coal Heritage</span>
+                        <span class="tag">Cultural Diversity</span>
+                        <span class="tag">Natural Beauty</span>
+                    </div>
+                    
+                    <div class="destination-actions">
+                        <button class="action-btn" onclick="planVisit('dhanbad')">
+                            <i class="fas fa-calendar-plus"></i> Plan Visit
+                        </button>
+                        <button class="action-btn" onclick="showAR('dhanbad')">
+                            <i class="fas fa-vr-cardboard"></i> AR View
+                        </button>
+                        <button class="action-btn" onclick="addToItinerary('dhanbad')">
+                            <i class="fas fa-plus"></i> Add to Trip
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deoghar (Spiritual) -->
+            <div class="destination-card" data-category="spiritual culture">
+                <div class="destination-image">
+                    <img src="https://www.holidify.com/images/bgImages/DEOGHAR.jpg" alt="Deoghar">
+                    <div class="destination-overlay">
+                        <button class="btn btn-outline" onclick="showDestinationDetails('deoghar')">Explore AR/VR</button>
+                    </div>
+                </div>
+                <div class="destination-content">
+                    <h3>Deoghar</h3>
+                    <p>Sacred city with Baidyanath Temple, spiritual significance, and religious festivals</p>
+                    
+                    <div class="destination-meta">
+                        <div class="rating">
+                            <div class="stars">★★★★★</div>
+                            <span>4.9 (3,421 reviews)</span>
+                        </div>
+                        <span class="price">From ₹1,400/day</span>
+                    </div>
+                    
+                    <div class="destination-tags">
+                        <span class="tag">Spiritual</span>
+                        <span class="tag">Temple</span>
+                        <span class="tag">Pilgrimage</span>
+                    </div>
+                    
+                    <div class="destination-actions">
+                        <button class="action-btn" onclick="planVisit('deoghar')">
+                            <i class="fas fa-calendar-plus"></i> Plan Visit
+                        </button>
+                        <button class="action-btn" onclick="showAR('deoghar')">
+                            <i class="fas fa-vr-cardboard"></i> AR View
+                        </button>
+                        <button class="action-btn" onclick="addToItinerary('deoghar')">
+                            <i class="fas fa-plus"></i> Add to Trip
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Palamau (Nature & Wildlife) -->
+            <div class="destination-card" data-category="nature adventure">
+                <div class="destination-image">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjoZ3jWisjti8P-zwEg-uBxHwz6sgevElgunEuP6aY_UebanQF1CT5CYv-QINnu8r6uVFDTqcti54jwxRgulGiVMRHxZB59is3qGXxsuUvNmQv9nLVHTf-QY4zscFTZ2LUWeIKIILukSdbR/s1600/main-qimg-3c0d365bba2a409cd447a76e4b2b3337-c.jpg" alt="Palamau">
+                    <div class="destination-overlay">
+                        <button class="btn btn-outline" onclick="showDestinationDetails('palamau')">Explore AR/VR</button>
+                    </div>
+                </div>
+                <div class="destination-content">
+                    <h3>Palamau</h3>
+                    <p>Tiger Reserve, wildlife sanctuary, eco-tourism, and adventure activities</p>
+                    
+                    <div class="destination-meta">
+                        <div class="rating">
+                            <div class="stars">★★★★★</div>
+                            <span>4.8 (2,156 reviews)</span>
+                        </div>
+                        <span class="price">From ₹2,000/day</span>
+                    </div>
+                    
+                    <div class="destination-tags">
+                        <span class="tag">Wildlife</span>
+                        <span class="tag">Tiger Reserve</span>
+                        <span class="tag">Eco Tourism</span>
+                    </div>
+                    
+                    <div class="destination-actions">
+                        <button class="action-btn" onclick="planVisit('palamau')">
+                            <i class="fas fa-calendar-plus"></i> Plan Visit
+                        </button>
+                        <button class="action-btn" onclick="showAR('palamau')">
+                            <i class="fas fa-vr-cardboard"></i> AR View
+                        </button>
+                        <button class="action-btn" onclick="addToItinerary('palamau')">
+                            <i class="fas fa-plus"></i> Add to Trip
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chaibasa (Culture & Heritage) -->
+            <div class="destination-card" data-category="culture spiritual">
+                <div class="destination-image">
+                    <img src="https://images.safarcabby.com/places/hirni-water-falls-chaibasa-jharkhand-3567-3496.jpg" alt="Chaibasa">
+                    <div class="destination-overlay">
+                        <button class="btn btn-outline" onclick="showDestinationDetails('chaibasa')">Explore AR/VR</button>
+                    </div>
+                </div>
+                <div class="destination-content">
+                    <h3>Chaibasa</h3>
+                    <p>Tribal heritage, traditional festivals, cultural diversity, and historical significance</p>
+                    
+                    <div class="destination-meta">
+                        <div class="rating">
+                            <div class="stars">★★★★☆</div>
+                            <span>4.6 (1,789 reviews)</span>
+                        </div>
+                        <span class="price">From ₹1,100/day</span>
+                    </div>
+                    
+                    <div class="destination-tags">
+                        <span class="tag">Tribal Culture</span>
+                        <span class="tag">Heritage</span>
+                        <span class="tag">Festivals</span>
+                    </div>
+                    
+                    <div class="destination-actions">
+                        <button class="action-btn" onclick="planVisit('chaibasa')">
+                            <i class="fas fa-calendar-plus"></i> Plan Visit
+                        </button>
+                        <button class="action-btn" onclick="showAR('chaibasa')">
+                            <i class="fas fa-vr-cardboard"></i> AR View
+                        </button>
+                        <button class="action-btn" onclick="addToItinerary('chaibasa')">
+                            <i class="fas fa-plus"></i> Add to Trip
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Netarhat (Adventure & Sports) -->
+            <div class="destination-card" data-category="adventure nature">
+                <div class="destination-image">
+                    <img src="https://media.assettype.com/outlooktraveller%2Fimport%2Foutlooktraveller%2Fpublic%2Fuploads%2Farticles%2Fexplore%2Fdbdb1.jpg" alt="Netarhat">
+                    <div class="destination-overlay">
+                        <button class="btn btn-outline" onclick="showDestinationDetails('netarhat')">Explore AR/VR</button>
+                    </div>
+                </div>
+                <div class="destination-content">
+                    <h3>Netarhat</h3>
+                    <p>Hill station, trekking trails, adventure sports, and scenic viewpoints</p>
+                    
+                    <div class="destination-meta">
+                        <div class="rating">
+                            <div class="stars">★★★★☆</div>
+                            <span>4.5 (1,234 reviews)</span>
+                        </div>
+                        <span class="price">From ₹1,600/day</span>
+                    </div>
+                    
+                    <div class="destination-tags">
+                        <span class="tag">Trekking</span>
+                        <span class="tag">Adventure</span>
+                        <span class="tag">Hill Station</span>
+                    </div>
+                    
+                    <div class="destination-actions">
+                        <button class="action-btn" onclick="planVisit('netarhat')">
+                            <i class="fas fa-calendar-plus"></i> Plan Visit
+                        </button>
+                        <button class="action-btn" onclick="showAR('netarhat')">
+                            <i class="fas fa-vr-cardboard"></i> AR View
+                        </button>
+                        <button class="action-btn" onclick="addToItinerary('netarhat')">
+                            <i class="fas fa-plus"></i> Add to Trip
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dumka (Spiritual & Religious) -->
+            <div class="destination-card" data-category="spiritual culture">
+                <div class="destination-image">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Cluster_of_temples_in_the_village_of_Maluti_at_Dumka_district_in_Jharkhand_State.jpg/1200px-Cluster_of_temples_in_the_village_of_Maluti_at_Dumka_district_in_Jharkhand_State.jpg" alt="Dumka">
+                    <div class="destination-overlay">
+                        <button class="btn btn-outline" onclick="showDestinationDetails('dumka')">Explore AR/VR</button>
+                    </div>
+                </div>
+                <div class="destination-content">
+                    <h3>Dumka</h3>
+                    <p>Religious sites, spiritual retreats, traditional temples, and peaceful atmosphere</p>
+                    
+                    <div class="destination-meta">
+                        <div class="rating">
+                            <div class="stars">★★★★☆</div>
+                            <span>4.4 (987 reviews)</span>
+                        </div>
+                        <span class="price">From ₹1,000/day</span>
+                    </div>
+                    
+                    <div class="destination-tags">
+                        <span class="tag">Religious</span>
+                        <span class="tag">Spiritual</span>
+                        <span class="tag">Peaceful</span>
+                    </div>
+                    
+                    <div class="destination-actions">
+                        <button class="action-btn" onclick="planVisit('dumka')">
+                            <i class="fas fa-calendar-plus"></i> Plan Visit
+                        </button>
+                        <button class="action-btn" onclick="showAR('dumka')">
+                            <i class="fas fa-vr-cardboard"></i> AR View
+                        </button>
+                        <button class="action-btn" onclick="addToItinerary('dumka')">
+                            <i class="fas fa-plus"></i> Add to Trip
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lohardaga (Nature & Wildlife) -->
+            <div class="destination-card" data-category="nature culture">
+                <div class="destination-image">
+                    <img src="https://public.app/_next/image?url=https%3A%2F%2Fstatic.inshorts.com%2Fpublic%2Fimages%2Fv1%2Fvariants%2Fjpg%2Fm%2F2025%2F07_jul%2F15_tue%2Fimg_1752571683302_0.jpg&w=3840&q=75" alt="Lohardaga">
+                    <div class="destination-overlay">
+                        <button class="btn btn-outline" onclick="showDestinationDetails('lohardaga')">Explore AR/VR</button>
+                    </div>
+                </div>
+                <div class="destination-content">
+                    <h3>Lohardaga</h3>
+                    <p>Forest reserves, tribal villages, natural beauty, and eco-tourism opportunities</p>
+                    
+                    <div class="destination-meta">
+                        <div class="rating">
+                            <div class="stars">★★★★☆</div>
+                            <span>4.3 (856 reviews)</span>
+                        </div>
+                        <span class="price">From ₹1,200/day</span>
+                    </div>
+                    
+                    <div class="destination-tags">
+                        <span class="tag">Forest</span>
+                        <span class="tag">Tribal Villages</span>
+                        <span class="tag">Eco Tourism</span>
+                    </div>
+                    
+                    <div class="destination-actions">
+                        <button class="action-btn" onclick="planVisit('lohardaga')">
+                            <i class="fas fa-calendar-plus"></i> Plan Visit
+                        </button>
+                        <button class="action-btn" onclick="showAR('lohardaga')">
+                            <i class="fas fa-vr-cardboard"></i> AR View
+                        </button>
+                        <button class="action-btn" onclick="addToItinerary('lohardaga')">
+                            <i class="fas fa-plus"></i> Add to Trip
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Interface Components -->
+    <div class="floating-interface">
+        <button class="floating-btn voice-assistant" id="voiceAssistant" title="Voice Assistant (Ctrl+K)">
+            <i class="fas fa-microphone"></i>
+        </button>
+        <button class="floating-btn chatbot" id="chatbot" title="Chatbot (Ctrl+J)">
+            <i class="fas fa-comments"></i>
+        </button>
+        <button class="floating-btn eco-points" id="ecoPoints" title="Eco Points (Ctrl+E)">
+            <i class="fas fa-leaf"></i>
+            <span class="badge" id="ecoPointsBadge">0</span>
+        </button>
+        <button class="floating-btn social-hub" id="socialHub" title="Travel Social Hub (Ctrl+B)">
+            <i class="fas fa-users"></i>
+        </button>
+        <button class="floating-btn sos-emergency" id="sosEmergency" title="SOS Emergency">
+            <i class="fas fa-exclamation-triangle"></i>
+        </button>
+    </div>
+
+    <!-- Mouse Trail Effect -->
+    <canvas id="mouseTrail" class="mouse-trail"></canvas>
+
+    <script src="script.js"></script>
+    <script>
+        // Filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            setupDestinationFilters();
+        });
+
+        function setupDestinationFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const destinationCards = document.querySelectorAll('.destination-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+
+                    const filter = this.getAttribute('data-filter');
+
+                    destinationCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category').includes(filter)) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
+        function showDestinationDetails(destination) {
+            const destinations = {
+                'ranchi': {
+                    name: 'Ranchi',
+                    attractions: ['Hundru Falls', 'Jonha Falls', 'Tribal Museum', 'Rock Garden', 'Tagore Hill'],
+                    description: 'Capital city of Jharkhand, known for its waterfalls, tribal culture, and pleasant climate.',
+                    bestTime: 'October to March',
+                    duration: '2-3 days',
+                    ecoPoints: 'High - Waterfall conservation and tribal heritage preservation',
+                    detailedInfo: 'Ranchi, the capital of Jharkhand, is a beautiful hill station known for its scenic waterfalls and rich tribal heritage. The city offers a perfect blend of natural beauty and cultural experiences. Hundru Falls, one of the most spectacular waterfalls in India, is a major attraction. The city also houses the Tribal Museum showcasing the diverse culture of Jharkhand\'s indigenous communities.'
+                },
+                'jamshedpur': {
+                    name: 'Jamshedpur',
+                    attractions: ['Jubilee Park', 'Tata Steel Museum', 'Dimna Lake', 'Dalma Wildlife Sanctuary'],
+                    description: 'Steel city with industrial heritage, beautiful parks, and modern amenities.',
+                    bestTime: 'October to March',
+                    duration: '1-2 days',
+                    ecoPoints: 'Medium - Industrial heritage tours and wildlife conservation',
+                    detailedInfo: 'Jamshedpur, also known as Tatanagar, is India\'s first planned industrial city. Founded by Jamsetji Tata, it\'s famous for the Tata Steel plant. The city boasts beautiful parks, lakes, and the Dalma Wildlife Sanctuary. Jubilee Park, designed by the same architect as Central Park in New York, is a major attraction with its lush greenery and recreational facilities.'
+                },
+                'hazaribagh': {
+                    name: 'Hazaribagh',
+                    attractions: ['Hazaribagh Wildlife Sanctuary', 'Canary Hill', 'Rajrappa Temple', 'Hazaribagh Lake'],
+                    description: 'Hill station with wildlife sanctuary, ancient temples, and scenic beauty.',
+                    bestTime: 'October to April',
+                    duration: '2-3 days',
+                    ecoPoints: 'High - Wildlife conservation and eco-tourism',
+                    detailedInfo: 'Hazaribagh, meaning "thousand gardens," is a popular hill station and wildlife destination. The Hazaribagh Wildlife Sanctuary is home to various species including tigers, leopards, and deer. The city offers a cool climate and is surrounded by lush forests, making it perfect for nature lovers and wildlife enthusiasts.'
+                },
+                'giridih': {
+                    name: 'Giridih',
+                    attractions: ['Usri Falls', 'Parasnath Hill', 'Khandoli Dam', 'Temple of Baidyanath'],
+                    description: 'Scenic hills with waterfalls, religious significance, and Jain temples.',
+                    bestTime: 'October to March',
+                    duration: '1-2 days',
+                    ecoPoints: 'High - Waterfall conservation and religious eco-tourism',
+                    detailedInfo: 'Giridih is known for its natural beauty and religious significance. Parasnath Hill, the highest peak in Jharkhand, is a sacred Jain pilgrimage site. The Usri Falls and Khandoli Dam offer scenic beauty and recreational opportunities. The region is also known for its rich mineral resources and traditional tribal culture.'
+                },
+                'bokaro': {
+                    name: 'Bokaro',
+                    attractions: ['Bokaro Steel Plant', 'City Park', 'Jagannath Temple', 'Garga Dam'],
+                    description: 'Industrial city with steel plant tours, cultural sites, and modern facilities.',
+                    bestTime: 'October to March',
+                    duration: '1 day',
+                    ecoPoints: 'Medium - Industrial heritage and water conservation',
+                    detailedInfo: 'Bokaro is famous for the Bokaro Steel Plant, one of India\'s largest steel manufacturing units. The city offers modern amenities and recreational facilities. City Park provides a green space for relaxation, while the Jagannath Temple offers spiritual solace. The Garga Dam is a popular picnic spot with boating facilities.'
+                },
+                'dhanbad': {
+                    name: 'Dhanbad',
+                    attractions: ['Maithon Dam', 'Topchanchi Lake', 'Kali Temple', 'Coal Museum'],
+                    description: 'Coal capital with mining heritage, cultural diversity, and natural attractions.',
+                    bestTime: 'October to March',
+                    duration: '1 day',
+                    ecoPoints: 'Medium - Coal heritage tour and water body conservation',
+                    detailedInfo: 'Dhanbad is known as the "Coal Capital of India" due to its extensive coal mining operations. Despite its industrial nature, the city offers several natural attractions like Maithon Dam and Topchanchi Lake. The Coal Museum showcases the mining heritage of the region. The city has a diverse cultural mix and several temples.'
+                },
+                'deoghar': {
+                    name: 'Deoghar',
+                    attractions: ['Baidyanath Temple', 'Triyuginarayan Temple', 'Nandan Pahar', 'Tapovan'],
+                    description: 'Sacred city with Baidyanath Temple, spiritual significance, and religious festivals.',
+                    bestTime: 'October to March',
+                    duration: '2-3 days',
+                    ecoPoints: 'High - Spiritual eco-tourism and temple conservation',
+                    detailedInfo: 'Deoghar is one of the most sacred cities in Jharkhand, famous for the Baidyanath Temple, one of the twelve Jyotirlingas of Lord Shiva. The city attracts millions of pilgrims annually during the Shravan Mela. The spiritual atmosphere, combined with the natural beauty of Nandan Pahar and Tapovan, makes it a unique destination for both religious and nature tourism.'
+                },
+                'palamau': {
+                    name: 'Palamau',
+                    attractions: ['Palamau Tiger Reserve', 'Betal Ghat', 'Lodh Falls', 'Palamau Fort'],
+                    description: 'Tiger Reserve, wildlife sanctuary, eco-tourism, and adventure activities.',
+                    bestTime: 'October to April',
+                    duration: '2-3 days',
+                    ecoPoints: 'Very High - Tiger conservation and eco-tourism',
+                    detailedInfo: 'Palamau is home to the famous Palamau Tiger Reserve, one of the first nine tiger reserves in India. The region is rich in biodiversity with dense forests, waterfalls, and historical forts. Lodh Falls, one of the highest waterfalls in Jharkhand, is a major attraction. The area offers excellent opportunities for wildlife photography and eco-tourism.'
+                },
+                'chaibasa': {
+                    name: 'Chaibasa',
+                    attractions: ['Tribal Heritage Museum', 'Saranda Forest', 'Khandoli Park', 'Traditional Villages'],
+                    description: 'Tribal heritage, traditional festivals, cultural diversity, and historical significance.',
+                    bestTime: 'October to March',
+                    duration: '2-3 days',
+                    ecoPoints: 'High - Tribal culture preservation and forest conservation',
+                    detailedInfo: 'Chaibasa is a cultural hub showcasing the rich tribal heritage of Jharkhand. The Tribal Heritage Museum displays artifacts and traditional crafts from various tribes. The Saranda Forest, known as the "Sal Forest," is one of the largest sal forests in Asia. The region is famous for traditional festivals and tribal art forms.'
+                },
+                'netarhat': {
+                    name: 'Netarhat',
+                    attractions: ['Netarhat Hill Station', 'Magnolia Point', 'Lower Ghaghri Falls', 'Pine Forest'],
+                    description: 'Hill station, trekking trails, adventure sports, and scenic viewpoints.',
+                    bestTime: 'October to April',
+                    duration: '2-3 days',
+                    ecoPoints: 'High - Forest conservation and adventure eco-tourism',
+                    detailedInfo: 'Netarhat, known as the "Queen of Chotanagpur," is a beautiful hill station at an altitude of 1,128 meters. It offers panoramic views, trekking trails, and adventure activities. The pine forests and cool climate make it perfect for nature lovers. Magnolia Point offers spectacular sunset views, while the waterfalls provide refreshing experiences.'
+                },
+                'dumka': {
+                    name: 'Dumka',
+                    attractions: ['Baba Basukinath Temple', 'Shikharji', 'Temple of Goddess Kali', 'Deoghar Connection'],
+                    description: 'Religious sites, spiritual retreats, traditional temples, and peaceful atmosphere.',
+                    bestTime: 'October to March',
+                    duration: '1-2 days',
+                    ecoPoints: 'Medium - Spiritual eco-tourism and temple conservation',
+                    detailedInfo: 'Dumka is a peaceful town with significant religious importance. The Baba Basukinath Temple is a major pilgrimage site attracting devotees throughout the year. The town offers a serene atmosphere perfect for spiritual retreats. The connection to Deoghar makes it part of the larger religious circuit in Jharkhand.'
+                },
+                'lohardaga': {
+                    name: 'Lohardaga',
+                    attractions: ['Lohardaga Forest Reserve', 'Tribal Villages', 'Palamau Tiger Reserve Border', 'Traditional Crafts'],
+                    description: 'Forest reserves, tribal villages, natural beauty, and eco-tourism opportunities.',
+                    bestTime: 'October to April',
+                    duration: '2-3 days',
+                    ecoPoints: 'Very High - Forest conservation and tribal village eco-tourism',
+                    detailedInfo: 'Lohardaga is known for its dense forests and tribal villages. The region offers authentic tribal experiences and traditional crafts. The forest reserves are rich in biodiversity and offer excellent eco-tourism opportunities. The tribal communities maintain their traditional way of life, providing visitors with unique cultural insights.'
+                }
+            };
+
+            const dest = destinations[destination];
+            if (dest) {
+                showNotification(`Exploring ${dest.name}: ${dest.attractions.slice(0, 2).join(', ')}...`, 'info');
+                addEcoPoints(8, `Explored ${dest.name} virtually`);
+            }
+        }
+
+        function planVisit(destination) {
+            showNotification(`Planning your visit to ${destination}...`, 'info');
+            setTimeout(() => {
+                showNotification(`Redirecting to itinerary planner for ${destination}`, 'success');
+                // In a real app, this would redirect to itinerary planner with pre-filled destination
+            }, 1500);
+            addEcoPoints(5, `Planned visit to ${destination}`);
+        }
+
+        function showAR(destination) {
+            showNotification(`Loading AR experience for ${destination}...`, 'info');
+            setTimeout(() => {
+                showNotification(`AR view loaded! Point your camera at landmarks in ${destination}`, 'success');
+            }, 2000);
+            addEcoPoints(10, `Used AR for ${destination} exploration`);
+        }
+
+        function addToItinerary(destination) {
+            showNotification(`Added ${destination} to your itinerary`, 'success');
+            addEcoPoints(3, `Added ${destination} to itinerary`);
+        }
+    </script>
+</body>
+</html>

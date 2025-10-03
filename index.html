@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Digital Tourism Platform - Jharkhand</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-mountain"></i>
+                <span>Jharkhand Tourism</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="itinerary.html">Itinerary</a></li>
+                <li><a href="experiences.html">Experiences</a></li>
+                <li><a href="attractions.html">Attractions</a></li>
+                <li><a href="seasonal-guide.html">Seasonal Guide</a></li>
+                <li><a href="explore.html">Explore</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero" style="background: linear-gradient(rgba(45, 90, 39, 0.7), rgba(74, 124, 89, 0.7)), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat; min-height: 100vh; display: flex; align-items: center; color: white; text-align: center;">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Discover the Heart of India</h1>
+            <p class="hero-subtitle">Experience the rich cultural heritage and pristine natural beauty of Jharkhand with our smart digital tourism platform</p>
+            
+            <!-- Search Widget -->
+            <div class="search-widget">
+                <div class="search-form">
+                    <div class="search-field">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <select id="destination">
+                            <option value="">Select Destination</option>
+                            <option value="ranchi">Ranchi</option>
+                            <option value="jamshedpur">Jamshedpur</option>
+                            <option value="dhanbad">Dhanbad</option>
+                            <option value="bokaro">Bokaro</option>
+                            <option value="hazaribagh">Hazaribagh</option>
+                            <option value="giridih">Giridih</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <i class="fas fa-calendar-alt"></i>
+                        <input type="date" id="travel-date" placeholder="Travel Date">
+                    </div>
+                    <div class="search-field">
+                        <i class="fas fa-users"></i>
+                        <select id="travelers">
+                            <option value="1">1 Traveler</option>
+                            <option value="2">2 Travelers</option>
+                            <option value="3">3 Travelers</option>
+                            <option value="4">4 Travelers</option>
+                            <option value="5+">5+ Travelers</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary search-btn">
+                        <i class="fas fa-search"></i> Explore
+                    </button>
+                </div>
+            </div>
+        </div>
+       
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Smart Tourism Features</h2>
+                <p>Experience Jharkhand like never before with our cutting-edge digital platform</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" onclick="openARVR()">
+                    <div class="feature-icon">
+                        <i class="fas fa-vr-cardboard"></i>
+                    </div>
+                    <h3>AR/VR Exploration</h3>
+                    <p>Immersive virtual experiences of Jharkhand's cultural sites and natural wonders</p>
+                </div>
+                <div class="feature-card" onclick="openInteractiveMap()">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Interactive Map</h3>
+                    <p>Discover eco and cultural points of interest with integrated AR/VR features</p>
+                </div>
+                <div class="feature-card" onclick="openEcoPoints()">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Eco Points Tracker</h3>
+                    <p>Gamified eco-friendly activities with carbon footprint tracking and rewards</p>
+                </div>
+                <div class="feature-card" onclick="openSocialHub()">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Travel Social Hub</h3>
+                    <p>Connect with fellow travelers, share experiences, and find travel buddies</p>
+                </div>
+                <div class="feature-card" onclick="openAIRecommendations()">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Recommendations</h3>
+                    <p>Personalized suggestions based on your preferences and trending spots</p>
+                </div>
+                <div class="feature-card" onclick="openCulturalHeritage()">
+                    <div class="feature-icon">
+                        <i class="fas fa-monument"></i>
+                    </div>
+                    <h3>Cultural Heritage</h3>
+                    <p>Explore tribal arts, music, and traditional events with interactive experiences</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="destinations">
+        <div class="container">
+            <div class="section-header">
+                <h2>Top Destinations in Jharkhand</h2>
+                <p>Discover the most beautiful and culturally rich places in the Heart of India</p>
+            </div>
+            <div class="destinations-grid">
+                <div class="destination-card">
+                    <div class="destination-image">
+                        <img src="https://galgotiastimes.com/wp-content/uploads/2025/02/10-Places-to-visit-in-Ranchi.webp" alt="Ranchi">
+                        <div class="destination-overlay">
+                            <button class="btn btn-outline" onclick="showDestinationDetails('Ranchi')">Explore AR/VR</button>
+                        </div>
+                    </div>
+                    <div class="destination-content">
+                        <h3>Ranchi</h3>
+                        <p>Capital city with waterfalls, temples, and tribal heritage</p>
+                        <div class="destination-meta">
+                            <span><i class="fas fa-clock"></i> 2-3 days</span>
+                            <span><i class="fas fa-star"></i> 4.8 rating</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <div class="destination-image">
+                        <img src="https://blog-img-dev.s3.ap-south-1.amazonaws.com/blog/wp-content/uploads/2025/06/Places-To-Visit-Near-Jamshedpur-Within-200-Km-Cover-Image-840x425.jpg" alt="Jamshedpur">
+                        <div class="destination-overlay">
+                            <button class="btn btn-outline" onclick="showDestinationDetails('Jamshedpur')">Explore AR/VR</button>
+                        </div>
+                    </div>
+                    <div class="destination-content">
+                        <h3>Jamshedpur</h3>
+                        <p>Steel city with parks, museums, and industrial heritage</p>
+                        <div class="destination-meta">
+                            <span><i class="fas fa-clock"></i> 1-2 days</span>
+                            <span><i class="fas fa-star"></i> 4.6 rating</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <div class="destination-image">
+                        <img src="https://i.pinimg.com/736x/9e/52/8b/9e528b160b3815777122f25bc5075740.jpg" alt="Hazaribagh">
+                        <div class="destination-overlay">
+                            <button class="btn btn-outline" onclick="showDestinationDetails('Hazaribagh')">Explore AR/VR</button>
+                        </div>
+                    </div>
+                    <div class="destination-content">
+                        <h3>Hazaribagh</h3>
+                        <p>Hill station with wildlife sanctuary and ancient temples</p>
+                        <div class="destination-meta">
+                            <span><i class="fas fa-clock"></i> 2-3 days</span>
+                            <span><i class="fas fa-star"></i> 4.7 rating</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <div class="destination-image">
+                        <img src="https://thumbs.dreamstime.com/b/temple-made-marble-situated-giridih-jharkhand-india-348487090.jpg" alt="Giridih">
+                        <div class="destination-overlay">
+                            <button class="btn btn-outline" onclick="showDestinationDetails('Giridih')">Explore AR/VR</button>
+                        </div>
+                    </div>
+                    <div class="destination-content">
+                        <h3>Giridih</h3>
+                        <p>Scenic hills with waterfalls and religious significance</p>
+                        <div class="destination-meta">
+                            <span><i class="fas fa-clock"></i> 1-2 days</span>
+                            <span><i class="fas fa-star"></i> 4.5 rating</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <div class="destination-image">
+                        <img src="https://content.jdmagicbox.com/comp/bokaro/j4/9999p6542.6542.180101093249.i1j4/catalogue/tenughat-dam-tenughat-dam-bokaro-tourist-attraction-gxeb0wwd3m.jpg" alt="Bokaro">
+                        <div class="destination-overlay">
+                            <button class="btn btn-outline" onclick="showDestinationDetails('Bokaro')">Explore AR/VR</button>
+                        </div>
+                    </div>
+                    <div class="destination-content">
+                        <h3>Bokaro</h3>
+                        <p>Industrial city with steel plant tours and cultural sites</p>
+                        <div class="destination-meta">
+                            <span><i class="fas fa-clock"></i> 1 day</span>
+                            <span><i class="fas fa-star"></i> 4.3 rating</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <div class="destination-image">
+                        <img src="https://i0.wp.com/thelandofwanderlust.com/wp-content/uploads/2024/07/IMG_4644.jpeg" alt="Dhanbad">
+                        <div class="destination-overlay">
+                            <button class="btn btn-outline" onclick="showDestinationDetails('Dhanbad')">Explore AR/VR</button>
+                        </div>
+                    </div>
+                    <div class="destination-content">
+                        <h3>Dhanbad</h3>
+                        <p>Coal capital with mining heritage and cultural diversity</p>
+                        <div class="destination-meta">
+                            <span><i class="fas fa-clock"></i> 1 day</span>
+                            <span><i class="fas fa-star"></i> 4.2 rating</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiences Section -->
+    <section id="experiences" class="experiences">
+        <div class="container">
+            <div class="section-header">
+                <h2>Jharkhand Cultural Experiences</h2>
+                <p>Immerse yourself in the rich tribal heritage and natural beauty of Jharkhand</p>
+            </div>
+            <div class="experiences-grid">
+                <div class="experience-card">
+                    <div class="experience-image">
+                        <img src="https://assets.cntraveller.in/photos/656094b7b1b23f6efc757456/2:3/w_2772,h_4158,c_limit/IMG_6472.jpeg" alt="Tribal Cuisine">
+                    </div>
+                    <div class="experience-content">
+                        <h3>Tribal Cuisine Experience</h3>
+                        <p>Learn traditional tribal cooking methods and taste authentic Jharkhand delicacies</p>
+                        <div class="experience-tags">
+                            <span class="tag">Food & Culture</span>
+                            <span class="tag">Tribal Heritage</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-image">
+                        <img src="https://c8.alamy.com/comp/CREMBE/tribal-art-in-craft-shop-kruger-south-africa-CREMBE.jpg" alt="Tribal Arts">
+                    </div>
+                    <div class="experience-content">
+                        <h3>Tribal Art & Craft Workshops</h3>
+                        <p>Create traditional handicrafts with local artisans using sustainable materials</p>
+                        <div class="experience-tags">
+                            <span class="tag">Handicrafts</span>
+                            <span class="tag">Artisan Support</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-image">
+                        <img src="https://im.hunt.in/cg/ranchi/City-Guide/rockies.jpg" alt="Nature Trails">
+                    </div>
+                    <div class="experience-content">
+                        <h3>Eco-Trail Adventures</h3>
+                        <p>Explore Jharkhand's forests with tribal guides sharing ecological knowledge</p>
+                        <div class="experience-tags">
+                            <span class="tag">Eco Tourism</span>
+                            <span class="tag">Nature Trails</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-image">
+                        <img src="https://utsav.gov.in/public/uploads/event_cover_image/event_683/166115539381102155.jpg" alt="Festival Celebrations">
+                    </div>
+                    <div class="experience-content">
+                        <h3>Cultural Festivals</h3>
+                        <p>Participate in traditional tribal festivals and cultural celebrations</p>
+                        <div class="experience-tags">
+                            <span class="tag">Festivals</span>
+                            <span class="tag">Community</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Travelers Say</h2>
+                <p>Real experiences from our eco-cultural tourism community</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"This experience changed my perspective on travel. Connecting with indigenous communities while contributing to conservation efforts was truly meaningful."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoeDpEHODQeqoCx-GvKWR61LyvKNDrO5pqjw&s" alt="Sarah Johnson">
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <span>Environmental Scientist</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"The cultural immersion was authentic and respectful. I learned so much about sustainable living and traditional practices."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80" alt="Michael Chen">
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <span>Cultural Anthropologist</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"Amazing experience! The local guides were knowledgeable and the impact on the community was clearly positive."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Emma Rodriguez">
+                        <div class="author-info">
+                            <h4>Emma Rodriguez</h4>
+                            <span>Travel Blogger</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay Connected</h2>
+                <p>Get updates on new destinations, cultural experiences, and sustainability initiatives</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>EcoCulture</span>
+                    </div>
+                    <p>Promoting sustainable tourism and cultural preservation worldwide.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#destinations">Destinations</a></li>
+                        <li><a href="#experiences">Experiences</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Booking Policy</a></li>
+                        <li><a href="#">Sustainability Report</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> info@ecoculture.com</p>
+                        <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Green Street, Eco City</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EcoCulture. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Interface Components -->
+    <div class="floating-interface">
+        <!-- Voice Assistant Button -->
+        <button class="floating-btn voice-assistant" id="voiceAssistant" title="Voice Assistant (Ctrl+K)">
+            <i class="fas fa-microphone"></i>
+        </button>
+
+        <!-- Chatbot Button -->
+        <button class="floating-btn chatbot" id="chatbot" title="Chatbot (Ctrl+J)">
+            <i class="fas fa-comments"></i>
+        </button>
+
+        <!-- Eco Points Tracker Button -->
+        <button class="floating-btn eco-points" id="ecoPoints" title="Eco Points (Ctrl+E)">
+            <i class="fas fa-leaf"></i>
+            <span class="badge" id="ecoPointsBadge">0</span>
+        </button>
+
+        <!-- Travel Social Hub Button -->
+        <button class="floating-btn social-hub" id="socialHub" title="Travel Social Hub (Ctrl+B)">
+            <i class="fas fa-users"></i>
+        </button>
+
+        <!-- SOS Emergency Button -->
+        <button class="floating-btn sos-emergency" id="sosEmergency" title="SOS Emergency">
+            <i class="fas fa-exclamation-triangle"></i>
+        </button>
+    </div>
+
+    <!-- Voice Assistant Modal -->
+    <div class="modal" id="voiceAssistantModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Voice Assistant</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="voice-interface">
+                    <div class="voice-visualizer">
+                        <div class="voice-wave"></div>
+                    </div>
+                    <p class="voice-status">Click to start speaking about Jharkhand tourism</p>
+                    <button class="btn btn-primary voice-toggle">
+                        <i class="fas fa-microphone"></i> Start Listening
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Modal -->
+    <div class="modal" id="chatbotModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tourism Assistant</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="chat-interface">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            <p>Namaste! I'm your Jharkhand tourism assistant. How can I help you plan your visit?</p>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Ask about Jharkhand tourism..." id="chatInput">
+                        <button class="btn btn-primary" id="sendMessage">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Eco Points Modal -->
+    <div class="modal" id="ecoPointsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Eco Points Tracker</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="eco-dashboard">
+                    <div class="eco-stats">
+                        <div class="stat-item">
+                            <h4 id="totalEcoPoints">0</h4>
+                            <p>Total Eco Points</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4 id="carbonSaved">0 kg</h4>
+                            <p>Carbon Saved</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4 id="activitiesCompleted">0</h4>
+                            <p>Activities Completed</p>
+                        </div>
+                    </div>
+                    <div class="eco-activities">
+                        <h4>Eco-Friendly Activities</h4>
+                        <div class="activity-list" id="ecoActivitiesList">
+                            <div class="activity-item">
+                                <i class="fas fa-walking"></i>
+                                <span>Walk instead of drive</span>
+                                <button class="btn btn-small">+10 points</button>
+                            </div>
+                            <div class="activity-item">
+                                <i class="fas fa-recycle"></i>
+                                <span>Use eco-friendly products</span>
+                                <button class="btn btn-small">+15 points</button>
+                            </div>
+                            <div class="activity-item">
+                                <i class="fas fa-tree"></i>
+                                <span>Plant a tree</span>
+                                <button class="btn btn-small">+25 points</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Social Hub Modal -->
+    <div class="modal" id="socialHubModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Travel Social Hub</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="social-tabs">
+                    <button class="tab-btn active" data-tab="stories">Travel Stories</button>
+                    <button class="tab-btn" data-tab="buddies">Find Buddies</button>
+                    <button class="tab-btn" data-tab="write-blog">Write Blog</button>
+                </div>
+                <div class="tab-content">
+                    <div class="tab-panel active" id="stories">
+                        <div class="story-feed">
+                            <div class="story-card">
+                                <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Story">
+                                <div class="story-content">
+                                    <h4>Amazing Waterfall Trek in Ranchi</h4>
+                                    <p>Just completed an incredible trek to Hundru Falls...</p>
+                                    <span class="story-author">By Rajesh Kumar</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-panel" id="buddies">
+                        <div class="buddy-matching">
+                            <h4>Find Travel Buddies</h4>
+                            <form class="buddy-form">
+                                <input type="text" placeholder="Your interests..." id="buddyInterests">
+                                <select id="buddyLocation">
+                                    <option value="">Preferred location</option>
+                                    <option value="ranchi">Ranchi</option>
+                                    <option value="jamshedpur">Jamshedpur</option>
+                                    <option value="hazaribagh">Hazaribagh</option>
+                                </select>
+                                <button type="submit" class="btn btn-primary">Find Buddies</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="tab-panel" id="write-blog">
+                        <div class="blog-editor">
+                            <h4>Share Your Experience</h4>
+                            <form class="blog-form">
+                                <input type="text" placeholder="Blog title..." id="blogTitle">
+                                <textarea placeholder="Write your travel story..." id="blogContent"></textarea>
+                                <input type="file" accept="image/*" id="blogImage">
+                                <button type="submit" class="btn btn-primary">Publish Blog</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SOS Emergency Modal -->
+    <div class="modal sos-modal" id="sosEmergencyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>SOS Emergency</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="emergency-interface">
+                    <div class="emergency-countdown" id="emergencyCountdown">5</div>
+                    <p>Emergency services will be contacted in:</p>
+                    <div class="emergency-services">
+                        <button class="emergency-btn police">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Police (100)</span>
+                        </button>
+                        <button class="emergency-btn ambulance">
+                            <i class="fas fa-ambulance"></i>
+                            <span>Ambulance (108)</span>
+                        </button>
+                        <button class="emergency-btn fire">
+                            <i class="fas fa-fire-extinguisher"></i>
+                            <span>Fire (101)</span>
+                        </button>
+                    </div>
+                    <button class="btn btn-danger" id="cancelEmergency">Cancel Emergency</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mouse Trail Effect -->
+    <canvas id="mouseTrail" class="mouse-trail"></canvas>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

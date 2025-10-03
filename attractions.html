@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popular Attractions - Jharkhand Tourism</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .attractions-hero {
+            background: linear-gradient(135deg, #2D5A27, #4A7C59);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+        
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .attraction-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .attraction-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .attraction-image {
+            height: 250px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .attraction-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .attraction-card:hover .attraction-image img {
+            transform: scale(1.05);
+        }
+        
+        .attraction-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(45, 90, 39, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .attraction-card:hover .attraction-overlay {
+            opacity: 1;
+        }
+        
+        .attraction-content {
+            padding: 1.5rem;
+        }
+        
+        .attraction-content h3 {
+            color: #2D5A27;
+            margin-bottom: 0.5rem;
+        }
+        
+        .attraction-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0;
+        }
+        
+        .attraction-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .stars {
+            color: #ffc107;
+        }
+        
+        .attraction-location {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .attraction-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            background: #A8D5BA;
+            color: #2D5A27;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .attraction-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1px solid #e9ecef;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .action-btn:hover {
+            background: #2D5A27;
+            color: white;
+        }
+        
+        .ar-vr-preview {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+        
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .preview-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1rem;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+        
+        .preview-item i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .featured-attractions {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .featured-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .featured-card h4 {
+            color: #2D5A27;
+            margin-bottom: 0.5rem;
+        }
+        
+        .featured-card i {
+            font-size: 2rem;
+            color: #4A7C59;
+            margin-bottom: 1rem;
+        }
+        
+        .quick-facts {
+            background: linear-gradient(135deg, #4A7C59, #6B9B37);
+            color: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .fact-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1rem;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+        
+        .fact-item h4 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-mountain"></i>
+                <span>Jharkhand Tourism</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="itinerary.html">Itinerary</a></li>
+                <li><a href="experiences.html">Experiences</a></li>
+                <li><a href="attractions.html" class="active">Attractions</a></li>
+                <li><a href="seasonal-guide.html">Seasonal Guide</a></li>
+                <li><a href="explore.html">Explore</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="attractions-hero">
+        <div class="container">
+            <h1 class="hero-title">Popular Attractions</h1>
+            <p class="hero-subtitle">Discover the 8 must-visit places in Jharkhand with AR/VR previews and immersive experiences</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Attractions Grid -->
+        <div class="attractions-grid">
+            <!-- Hundru Falls -->
+            <div class="attraction-card">
+                <div class="attraction-image">
+                    <img src="C:\Users\jnana\Desktop\cursor\image.png" alt="Hundru Falls">
+                    <div class="attraction-overlay">
+                        <button class="btn btn-outline" onclick="viewARVR('hundru-falls')">AR/VR Preview</button>
+                    </div>
+                </div>
+                <div class="attraction-content">
+                    <h3>Hundru Falls</h3>
+                    <p>One of the most spectacular waterfalls in India, cascading from a height of 98 meters</p>
+                    
+                    <div class="attraction-meta">
+                        <div class="attraction-rating">
+                            <div class="stars">★★★★★</div>
+                            <span>4.9 (3,421 reviews)</span>
+                        </div>
+                        <div class="attraction-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Ranchi</span>
+                        </div>
+                    </div>
+                    
+                    <div class="attraction-tags">
+                        <span class="tag">Waterfall</span>
+                        <span class="tag">Nature</span>
+                        <span class="tag">Photography</span>
+                    </div>
+                    
+                    <div class="attraction-actions">
+                        <button class="action-btn" onclick="planVisit('hundru-falls')">
+                            <i class="fas fa-calendar-plus"></i> Plan Visit
+                        </button>
+                        <button class="action-btn" onclick="viewARVR('hundru-falls')">
+                            <i class="fas fa-vr-cardboard"></i> AR/VR
+                        </button>
+                        <button class="action-btn" onclick="shareAttraction('hundru-falls')">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Baidyanath Temple -->
+            <div class="attraction-card">
+                <div class="attraction-image">
+                    <img src="https://www.shutterstock.com/image-photo/deoghar-jharkhand-india-november-2018-600nw-1328208251.jpg" alt="Baidyanath Temple">
+                    <div class="attraction-overlay">
+                        <button class="btn btn-outline" onclick="viewARVR('baidyanath-temple')">AR/VR Preview</button>
+                    </div>
+                </div>
+                <div class="attraction-content">
+                    <h3>Baidyanath Temple</h3>
+                    <p>One of the twelve Jyotirlingas of Lord Shiva, attracting millions of devotees annually</p>
+                    
+                    <div class="attraction-meta">
+                        <div class="attraction-rating">
+                            <div class="stars">★★★★★</div>
+                            <span>4.8 (2,876 reviews)</span>
+                        </div>
+                        <div class="attraction-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Deoghar</span>
+                        </div>
+                    </div>
+                    
+                    <div class="attraction-tags">
+                        <span class="tag">Spiritual</span>
+                        <span class="tag">Temple</span>
+                        <span class="tag">Pilgrimage</span>
+                    </div>
+                    
+                    <div class="attraction-actions">
+                        <button class="action-btn" onclick="planVisit('baidyanath-temple')">
+                            <i class="fas fa-calendar-plus"></i> Plan Visit
+                        </button>
+                        <button class="action-btn" onclick="viewARVR('baidyanath-temple')">
+                            <i class="fas fa-vr-cardboard"></i> AR/VR
+                        </button>
+                        <button class="action-btn" onclick="shareAttraction('baidyanath-temple')">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Palamau Tiger Reserve -->
+            <div class="attraction-card">
+                <div class="attraction-image">
+                    <img src="https://curlytales.com/wp-content/uploads/2025/06/tiger-reserve.jpg" alt="Palamau Tiger Reserve">
+                    <div class="attraction-overlay">
+                        <button class="btn btn-outline" onclick="viewARVR('palamau-tiger-reserve')">AR/VR Preview</button>
+                    </div>
+                </div>
+                <div class="attraction-content">
+                    <h3>Palamau Tiger Reserve</h3>
+                    <p>One of the first nine tiger reserves in India, home to diverse wildlife and pristine forests</p>
+                    
+                    <div class="attraction-meta">
+                        <div class="attraction-rating">
+                            <div class="stars">★★★★★</div>
+                            <span>4.7 (2,156 reviews)</span>
+                        </div>
+                        <div class="attraction-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Palamau</span>
+                        </div>
+                    </div>
+                    
+                    <div class="attraction-tags">
+                        <span class="tag">Wildlife</span>
+                        <span class="tag">Tiger Reserve</span>
+                        <span class="tag">Eco Tourism</span>
+                    </div>
+                    
+                    <div class="attraction-actions">
+                        <button class="action-btn" onclick="planVisit('palamau-tiger-reserve')">
+                            <i class="fas fa-calendar-plus"></i> Plan Visit
+                        </button>
+                        <button class="action-btn" onclick="viewARVR('palamau-tiger-reserve')">
+                            <i class="fas fa-vr-cardboard"></i> AR/VR
+                        </button>
+                        <button class="action-btn" onclick="shareAttraction('palamau-tiger-reserve')">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Netarhat Hill Station -->
+            <div class="attraction-card">
+                <div class="attraction-image">
+                    <img src="https://www.kiomoi.com/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fkmadmin%2Fimage%2Fupload%2Fc_scale%2Cw_1248%2Ff_auto%2Fv1724399030%2Fkiomoi%2Fnetarhat_jharkhand_tourism_8476.webp&w=3840&q=75" alt="Netarhat Hill Station">
+                    <div class="attraction-overlay">
+                        <button class="btn btn-outline" onclick="viewARVR('netarhat-hill-station')">AR/VR Preview</button>
+                    </div>
+                </div>
+                <div class="attraction-content">
+                    <h3>Netarhat Hill Station</h3>
+                    <p>Known as the "Queen of Chotanagpur," offering panoramic views and cool climate</p>
+                    
+                    <div class="attraction-meta">
+                        <div class="attraction-rating">
+                            <div class="stars">★★★★☆</div>
+                            <span>4.6 (1,789 reviews)</span>
+                        </div>
+                        <div class="attraction-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Netarhat</span>
+                        </div>
+                    </div>
+                    
+                    <div class="attraction-tags">
+                        <span class="tag">Hill Station</span>
+                        <span class="tag">Scenic Views</span>
+                        <span class="tag">Trekking</span>
+                    </div>
+                    
+                    <div class="attraction-actions">
+                        <button class="action-btn" onclick="planVisit('netarhat-hill-station')">
+                            <i class="fas fa-calendar-plus"></i> Plan Visit
+                        </button>
+                        <button class="action-btn" onclick="viewARVR('netarhat-hill-station')">
+                            <i class="fas fa-vr-cardboard"></i> AR/VR
+                        </button>
+                        <button class="action-btn" onclick="shareAttraction('netarhat-hill-station')">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hazaribagh Wildlife Sanctuary -->
+            <div class="attraction-card">
+                <div class="attraction-image">
+                    <img src="https://s7ap1.scene7.com/is/image/incredibleindia/Cycling-Routes-around-Ranchi9-popular?qlt=82&ts=1726723858689" alt="Hazaribagh Wildlife Sanctuary">
+                    <div class="attraction-overlay">
+                        <button class="btn btn-outline" onclick="viewARVR('hazaribagh-wildlife-sanctuary')">AR/VR Preview</button>
+                    </div>
+                </div>
+                <div class="attraction-content">
+                    <h3>Hazaribagh Wildlife Sanctuary</h3>
+                    <p>Rich biodiversity with tigers, leopards, deer, and various bird species in natural habitat</p>
+                    
+                    <div class="attraction-meta">
+                        <div class="attraction-rating">
+                            <div class="stars">★★★★☆</div>
+                            <span>4.5 (1,654 reviews)</span>
+                        </div>
+                        <div class="attraction-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Hazaribagh</span>
+                        </div>
+                    </div>
+                    
+                    <div class="attraction-tags">
+                        <span class="tag">Wildlife</span>
+                        <span class="tag">Sanctuary</span>
+                        <span class="tag">Nature</span>
+                    </div>
+                    
+                    <div class="attraction-actions">
+                        <button class="action-btn" onclick="planVisit('hazaribagh-wildlife-sanctuary')">
+                            <i class="fas fa-calendar-plus"></i> Plan Visit
+                        </button>
+                        <button class="action-btn" onclick="viewARVR('hazaribagh-wildlife-sanctuary')">
+                            <i class="fas fa-vr-cardboard"></i> AR/VR
+                        </button>
+                        <button class="action-btn" onclick="shareAttraction('hazaribagh-wildlife-sanctuary')">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tribal Museum Ranchi -->
+            <div class="attraction-card">
+                <div class="attraction-image">
+                        <img src="https://tripxl.com/blog/wp-content/uploads/2024/09/Tagore-Hill-1.jpg" alt="Tribal Museum Ranchi">
+                    <div class="attraction-overlay">
+                        <button class="btn btn-outline" onclick="viewARVR('tribal-museum-ranchi')">AR/VR Preview</button>
+                    </div>
+                </div>
+                <div class="attraction-content">
+                    <h3>Tribal Museum Ranchi</h3>
+                    <p>Showcases the rich cultural heritage and traditions of Jharkhand's tribal communities</p>
+                    
+                    <div class="attraction-meta">
+                        <div class="attraction-rating">
+                            <div class="stars">★★★★☆</div>
+                            <span>4.4 (1,234 reviews)</span>
+                        </div>
+                        <div class="attraction-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Ranchi</span>
+                        </div>
+                    </div>
+                    
+                    <div class="attraction-tags">
+                        <span class="tag">Culture</span>
+                        <span class="tag">Museum</span>
+                        <span class="tag">Heritage</span>
+                    </div>
+                    
+                    <div class="attraction-actions">
+                        <button class="action-btn" onclick="planVisit('tribal-museum-ranchi')">
+                            <i class="fas fa-calendar-plus"></i> Plan Visit
+                        </button>
+                        <button class="action-btn" onclick="viewARVR('tribal-museum-ranchi')">
+                            <i class="fas fa-vr-cardboard"></i> AR/VR
+                        </button>
+                        <button class="action-btn" onclick="shareAttraction('tribal-museum-ranchi')">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jonha Falls -->
+            <div class="attraction-card">
+                <div class="attraction-image">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/1/17/Jonha_falls.jpg" alt="Jonha Falls">
+                    <div class="attraction-overlay">
+                        <button class="btn btn-outline" onclick="viewARVR('jonha-falls')">AR/VR Preview</button>
+                    </div>
+                </div>
+                <div class="attraction-content">
+                    <h3>Jonha Falls</h3>
+                    <p>Beautiful waterfall surrounded by lush greenery, perfect for picnics and nature photography</p>
+                    
+                    <div class="attraction-meta">
+                        <div class="attraction-rating">
+                            <div class="stars">★★★★☆</div>
+                            <span>4.3 (987 reviews)</span>
+                        </div>
+                        <div class="attraction-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Ranchi</span>
+                        </div>
+                    </div>
+                    
+                    <div class="attraction-tags">
+                        <span class="tag">Waterfall</span>
+                        <span class="tag">Nature</span>
+                        <span class="tag">Picnic Spot</span>
+                    </div>
+                    
+                    <div class="attraction-actions">
+                        <button class="action-btn" onclick="planVisit('jonha-falls')">
+                            <i class="fas fa-calendar-plus"></i> Plan Visit
+                        </button>
+                        <button class="action-btn" onclick="viewARVR('jonha-falls')">
+                            <i class="fas fa-vr-cardboard"></i> AR/VR
+                        </button>
+                        <button class="action-btn" onclick="shareAttraction('jonha-falls')">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Parasnath Hill -->
+            <div class="attraction-card">
+                <div class="attraction-image">
+                        <img src="https://t3.ftcdn.net/jpg/06/44/90/42/360_F_644904289_NbXKTKISNlcpn6ttB2P3upo1IIPqpeKE.jpg" alt="Parasnath Hill">
+                    <div class="attraction-overlay">
+                        <button class="btn btn-outline" onclick="viewARVR('parasnath-hill')">AR/VR Preview</button>
+                    </div>
+                </div>
+                <div class="attraction-content">
+                    <h3>Parasnath Hill</h3>
+                    <p>Highest peak in Jharkhand and sacred Jain pilgrimage site with ancient temples</p>
+                    
+                    <div class="attraction-meta">
+                        <div class="attraction-rating">
+                            <div class="stars">★★★★☆</div>
+                            <span>4.2 (856 reviews)</span>
+                        </div>
+                        <div class="attraction-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Giridih</span>
+                        </div>
+                    </div>
+                    
+                    <div class="attraction-tags">
+                        <span class="tag">Spiritual</span>
+                        <span class="tag">Trekking</span>
+                        <span class="tag">Jain Temple</span>
+                    </div>
+                    
+                    <div class="attraction-actions">
+                        <button class="action-btn" onclick="planVisit('parasnath-hill')">
+                            <i class="fas fa-calendar-plus"></i> Plan Visit
+                        </button>
+                        <button class="action-btn" onclick="viewARVR('parasnath-hill')">
+                            <i class="fas fa-vr-cardboard"></i> AR/VR
+                        </button>
+                        <button class="action-btn" onclick="shareAttraction('parasnath-hill')">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AR/VR Preview Section -->
+        <section class="ar-vr-preview">
+            <h2><i class="fas fa-vr-cardboard"></i> AR/VR Preview Features</h2>
+            <p>Experience Jharkhand's attractions like never before with our immersive AR/VR technology</p>
+            
+            <div class="preview-grid">
+                <div class="preview-item">
+                    <i class="fas fa-eye"></i>
+                    <h4>360° Virtual Tours</h4>
+                    <p>Explore attractions from every angle with immersive virtual reality</p>
+                </div>
+                <div class="preview-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h4>AR Camera View</h4>
+                    <p>Point your camera at landmarks for augmented reality information</p>
+                </div>
+                <div class="preview-item">
+                    <i class="fas fa-headset"></i>
+                    <h4>VR Headset Support</h4>
+                    <p>Full VR experience with compatible headsets for maximum immersion</p>
+                </div>
+                <div class="preview-item">
+                    <i class="fas fa-info-circle"></i>
+                    <h4>Interactive Information</h4>
+                    <p>Get detailed information about attractions through AR overlays</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Attractions -->
+        <section class="featured-attractions">
+            <h2>Featured Attraction Categories</h2>
+            <div class="featured-grid">
+                <div class="featured-card">
+                    <i class="fas fa-water"></i>
+                    <h4>Waterfalls</h4>
+                    <p>Hundru Falls, Jonha Falls, and other spectacular cascades</p>
+                </div>
+                <div class="featured-card">
+                    <i class="fas fa-paw"></i>
+                    <h4>Wildlife Sanctuaries</h4>
+                    <p>Palamau Tiger Reserve and Hazaribagh Wildlife Sanctuary</p>
+                </div>
+                <div class="featured-card">
+                    <i class="fas fa-mountain"></i>
+                    <h4>Hill Stations</h4>
+                    <p>Netarhat and other scenic hill stations with cool climate</p>
+                </div>
+                <div class="featured-card">
+                    <i class="fas fa-temple-hindu"></i>
+                    <h4>Sacred Sites</h4>
+                    <p>Baidyanath Temple and Parasnath Hill pilgrimage sites</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Facts -->
+        <section class="quick-facts">
+            <h2><i class="fas fa-chart-bar"></i> Jharkhand Tourism Quick Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-item">
+                    <h4>8+</h4>
+                    <p>Major Attractions</p>
+                </div>
+                <div class="fact-item">
+                    <h4>15+</h4>
+                    <p>Waterfalls</p>
+                </div>
+                <div class="fact-item">
+                    <h4>3</h4>
+                    <p>Tiger Reserves</p>
+                </div>
+                <div class="fact-item">
+                    <h4>12</h4>
+                    <p>Jyotirlingas</p>
+                </div>
+                <div class="fact-item">
+                    <h4>32</h4>
+                    <p>Tribal Communities</p>
+                </div>
+                <div class="fact-item">
+                    <h4>4.8</h4>
+                    <p>Average Rating</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Booking Section -->
+        <section class="booking-section" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-radius: 16px; padding: 2rem; margin: 3rem 0; text-align: center;">
+            <h2>Plan Your Attraction Visits</h2>
+            <p>Get personalized recommendations and book your visits to Jharkhand's top attractions</p>
+            
+            <div class="booking-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 2rem 0;">
+                <select id="attractionType" style="padding: 12px; border: none; border-radius: 8px; font-size: 1rem;">
+                    <option value="">Select Attraction Type</option>
+                    <option value="waterfalls">Waterfalls</option>
+                    <option value="wildlife">Wildlife Sanctuaries</option>
+                    <option value="temples">Sacred Sites</option>
+                    <option value="hill-stations">Hill Stations</option>
+                    <option value="cultural">Cultural Sites</option>
+                </select>
+                <select id="visitDuration" style="padding: 12px; border: none; border-radius: 8px; font-size: 1rem;">
+                    <option value="">Visit Duration</option>
+                    <option value="half-day">Half Day</option>
+                    <option value="full-day">Full Day</option>
+                    <option value="2-days">2 Days</option>
+                    <option value="3+days">3+ Days</option>
+                </select>
+                <select id="groupSize" style="padding: 12px; border: none; border-radius: 8px; font-size: 1rem;">
+                    <option value="">Group Size</option>
+                    <option value="1-2">1-2 People</option>
+                    <option value="3-5">3-5 People</option>
+                    <option value="6-10">6-10 People</option>
+                    <option value="10+">10+ People</option>
+                </select>
+                <button class="btn btn-primary" onclick="generateAttractionPlan()" style="padding: 12px; border: none; border-radius: 8px; font-size: 1rem; background: white; color: #667eea;">
+                    <i class="fas fa-magic"></i> Generate Plan
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Floating Interface Components -->
+    <div class="floating-interface">
+        <button class="floating-btn voice-assistant" id="voiceAssistant" title="Voice Assistant (Ctrl+K)">
+            <i class="fas fa-microphone"></i>
+        </button>
+        <button class="floating-btn chatbot" id="chatbot" title="Chatbot (Ctrl+J)">
+            <i class="fas fa-comments"></i>
+        </button>
+        <button class="floating-btn eco-points" id="ecoPoints" title="Eco Points (Ctrl+E)">
+            <i class="fas fa-leaf"></i>
+            <span class="badge" id="ecoPointsBadge">0</span>
+        </button>
+        <button class="floating-btn social-hub" id="socialHub" title="Travel Social Hub (Ctrl+B)">
+            <i class="fas fa-users"></i>
+        </button>
+        <button class="floating-btn sos-emergency" id="sosEmergency" title="SOS Emergency">
+            <i class="fas fa-exclamation-triangle"></i>
+        </button>
+    </div>
+
+    <!-- Mouse Trail Effect -->
+    <canvas id="mouseTrail" class="mouse-trail"></canvas>
+
+    <script src="script.js"></script>
+    <script>
+        function planVisit(attractionId) {
+            const attractionName = attractionId.replace('-', ' ');
+            showNotification(`Planning your visit to ${attractionName}...`, 'info');
+            setTimeout(() => {
+                showNotification(`Visit to ${attractionName} planned successfully! Check your itinerary.`, 'success');
+                addEcoPoints(15, `Planned visit to ${attractionName}`);
+            }, 2000);
+        }
+
+        function viewARVR(attractionId) {
+            const attractionName = attractionId.replace('-', ' ');
+            showNotification(`Loading AR/VR preview for ${attractionName}...`, 'info');
+            setTimeout(() => {
+                showNotification(`AR/VR preview loaded! Experience ${attractionName} in immersive reality.`, 'success');
+                addEcoPoints(20, `Used AR/VR for ${attractionName}`);
+            }, 2000);
+        }
+
+        function shareAttraction(attractionId) {
+            const attractionName = attractionId.replace('-', ' ');
+            showNotification(`Sharing ${attractionName} with travel community...`, 'info');
+            addEcoPoints(10, `Shared ${attractionName}`);
+        }
+
+        function generateAttractionPlan() {
+            const type = document.getElementById('attractionType').value;
+            const duration = document.getElementById('visitDuration').value;
+            const groupSize = document.getElementById('groupSize').value;
+            
+            if (!type || !duration || !groupSize) {
+                showNotification('Please fill in all fields to generate your attraction plan', 'error');
+                return;
+            }
+            
+            showNotification(`Generating personalized plan for ${type} attractions...`, 'info');
+            setTimeout(() => {
+                showNotification(`Your ${duration} plan for ${groupSize} people is ready! Check your personalized recommendations.`, 'success');
+                addEcoPoints(25, `Generated attraction plan for ${type}`);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

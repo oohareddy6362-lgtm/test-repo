@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultural Experiences - Jharkhand Tourism</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .experiences-hero {
+            background: linear-gradient(135deg, #2D5A27, #4A7C59);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+        
+        .experience-category {
+            margin: 4rem 0;
+        }
+        
+        .category-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .category-header h2 {
+            color: #2D5A27;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .category-header p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .experiences-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .experience-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .experience-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .experience-image {
+            height: 250px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .experience-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .experience-card:hover .experience-image img {
+            transform: scale(1.05);
+        }
+        
+        .experience-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(45, 90, 39, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .experience-card:hover .experience-overlay {
+            opacity: 1;
+        }
+        
+        .experience-content {
+            padding: 1.5rem;
+        }
+        
+        .experience-content h3 {
+            color: #2D5A27;
+            margin-bottom: 0.5rem;
+        }
+        
+        .experience-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0;
+        }
+        
+        .experience-duration {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .experience-price {
+            font-weight: 600;
+            color: #2D5A27;
+        }
+        
+        .experience-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            background: #A8D5BA;
+            color: #2D5A27;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .experience-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1px solid #e9ecef;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .action-btn:hover {
+            background: #2D5A27;
+            color: white;
+        }
+        
+        .experience-highlights {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .highlight-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .highlight-item i {
+            font-size: 2rem;
+            color: #4A7C59;
+            margin-bottom: 0.5rem;
+        }
+        
+        .booking-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+        
+        .booking-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .booking-form input,
+        .booking-form select {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-mountain"></i>
+                <span>Jharkhand Tourism</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="itinerary.html">Itinerary</a></li>
+                <li><a href="experiences.html" class="active">Experiences</a></li>
+                <li><a href="attractions.html">Attractions</a></li>
+                <li><a href="seasonal-guide.html">Seasonal Guide</a></li>
+                <li><a href="explore.html">Explore</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="experiences-hero">
+        <div class="container">
+            <h1 class="hero-title">Cultural Experiences</h1>
+            <p class="hero-subtitle">Immerse yourself in the rich tribal heritage and natural beauty of Jharkhand through authentic cultural experiences</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Tribal Cuisine Experience -->
+        <section class="experience-category">
+            <div class="category-header">
+                <h2>Tribal Cuisine Experience</h2>
+                <p>Discover the authentic flavors of Jharkhand through traditional tribal cooking methods and local ingredients</p>
+            </div>
+            
+            <div class="experiences-grid">
+                <div class="experience-card">
+                    <div class="experience-image">
+                        <img src="https://assets.cntraveller.in/photos/656094b7b1b23f6efc757456/2:3/w_2772,h_4158,c_limit/IMG_6472.jpeg" alt="Traditional Tribal Cooking">
+                        <div class="experience-overlay">
+                            <button class="btn btn-outline" onclick="bookExperience('tribal-cooking')">Book Now</button>
+                        </div>
+                    </div>
+                    <div class="experience-content">
+                        <h3>Traditional Tribal Cooking Class</h3>
+                        <p>Learn to prepare authentic tribal dishes using traditional methods and locally sourced ingredients</p>
+                        
+                        <div class="experience-meta">
+                            <div class="experience-duration">
+                                <i class="fas fa-clock"></i>
+                                <span>3-4 hours</span>
+                            </div>
+                            <div class="experience-price">₹1,500/person</div>
+                        </div>
+                        
+                        <div class="experience-tags">
+                            <span class="tag">Food & Culture</span>
+                            <span class="tag">Hands-on Learning</span>
+                            <span class="tag">Local Ingredients</span>
+                        </div>
+                        
+                        <div class="experience-actions">
+                            <button class="action-btn" onclick="viewDetails('tribal-cooking')">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                            <button class="action-btn" onclick="bookExperience('tribal-cooking')">
+                                <i class="fas fa-calendar-plus"></i> Book
+                            </button>
+                            <button class="action-btn" onclick="shareExperience('tribal-cooking')">
+                                <i class="fas fa-share"></i> Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="experience-card">
+                    <div class="experience-image">
+                        <img src="https://images.timesnownews.com/thumb/msid-112441044,thumbsize-828780,width-1280,height-720,resizemode-75/112441044.jpg" alt="Handia Making">
+                        <div class="experience-overlay">
+                            <button class="btn btn-outline" onclick="bookExperience('handia-making')">Book Now</button>
+                        </div>
+                    </div>
+                    <div class="experience-content">
+                        <h3>Handia Making Workshop</h3>
+                        <p>Learn the traditional art of making Handia, the traditional rice beer of Jharkhand tribes</p>
+                        
+                        <div class="experience-meta">
+                            <div class="experience-duration">
+                                <i class="fas fa-clock"></i>
+                                <span>2-3 hours</span>
+                            </div>
+                            <div class="experience-price">₹1,200/person</div>
+                        </div>
+                        
+                        <div class="experience-tags">
+                            <span class="tag">Traditional Brewing</span>
+                            <span class="tag">Cultural Heritage</span>
+                            <span class="tag">Authentic Experience</span>
+                        </div>
+                        
+                        <div class="experience-actions">
+                            <button class="action-btn" onclick="viewDetails('handia-making')">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                            <button class="action-btn" onclick="bookExperience('handia-making')">
+                                <i class="fas fa-calendar-plus"></i> Book
+                            </button>
+                            <button class="action-btn" onclick="shareExperience('handia-making')">
+                                <i class="fas fa-share"></i> Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="experience-card">
+                    <div class="experience-image">
+                        <img src="https://images.slurrp.com/prodrich_article/9woxpzuw71v.webp?impolicy=slurrp-20210601&width=880&height=500" alt="Forest Food Foraging">
+                        <div class="experience-overlay">
+                            <button class="btn btn-outline" onclick="bookExperience('forest-foraging')">Book Now</button>
+                        </div>
+                    </div>
+                    <div class="experience-content">
+                        <h3>Forest Food Foraging</h3>
+                        <p>Explore the forest with tribal guides to identify and collect edible wild foods and medicinal plants</p>
+                        
+                        <div class="experience-meta">
+                            <div class="experience-duration">
+                                <i class="fas fa-clock"></i>
+                                <span>4-5 hours</span>
+                            </div>
+                            <div class="experience-price">₹2,000/person</div>
+                        </div>
+                        
+                        <div class="experience-tags">
+                            <span class="tag">Wild Food</span>
+                            <span class="tag">Forest Walk</span>
+                            <span class="tag">Tribal Knowledge</span>
+                        </div>
+                        
+                        <div class="experience-actions">
+                            <button class="action-btn" onclick="viewDetails('forest-foraging')">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                            <button class="action-btn" onclick="bookExperience('forest-foraging')">
+                                <i class="fas fa-calendar-plus"></i> Book
+                            </button>
+                            <button class="action-btn" onclick="shareExperience('forest-foraging')">
+                                <i class="fas fa-share"></i> Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tribal Art & Craft Workshops -->
+        <section class="experience-category">
+            <div class="category-header">
+                <h2>Tribal Art & Craft Workshops</h2>
+                <p>Create traditional handicrafts with local artisans using sustainable materials and ancient techniques</p>
+            </div>
+            
+            <div class="experiences-grid">
+                <div class="experience-card">
+                    <div class="experience-image">
+                        <img src="https://c8.alamy.com/comp/CREMBE/tribal-art-in-craft-shop-kruger-south-africa-CREMBE.jpg" alt="Bamboo Craft">
+                        <div class="experience-overlay">
+                            <button class="btn btn-outline" onclick="bookExperience('bamboo-craft')">Book Now</button>
+                        </div>
+                    </div>
+                    <div class="experience-content">
+                        <h3>Bamboo Craft Workshop</h3>
+                        <p>Learn traditional bamboo weaving techniques to create baskets, mats, and decorative items</p>
+                        
+                        <div class="experience-meta">
+                            <div class="experience-duration">
+                                <i class="fas fa-clock"></i>
+                                <span>3-4 hours</span>
+                            </div>
+                            <div class="experience-price">₹1,800/person</div>
+                        </div>
+                        
+                        <div class="experience-tags">
+                            <span class="tag">Handicrafts</span>
+                            <span class="tag">Sustainable Materials</span>
+                            <span class="tag">Artisan Support</span>
+                        </div>
+                        
+                        <div class="experience-actions">
+                            <button class="action-btn" onclick="viewDetails('bamboo-craft')">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                            <button class="action-btn" onclick="bookExperience('bamboo-craft')">
+                                <i class="fas fa-calendar-plus"></i> Book
+                            </button>
+                            <button class="action-btn" onclick="shareExperience('bamboo-craft')">
+                                <i class="fas fa-share"></i> Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="experience-card">
+                    <div class="experience-image">
+                        <img src="https://indianfolkart.org/wp-content/uploads/2025/04/Sohrai-painting-Khushboo-02.jpg" alt="Sohrai Painting">
+                        <div class="experience-overlay">
+                            <button class="btn btn-outline" onclick="bookExperience('sohrai-painting')">Book Now</button>
+                        </div>
+                    </div>
+                    <div class="experience-content">
+                        <h3>Sohrai Painting Workshop</h3>
+                        <p>Create traditional Sohrai wall paintings using natural colors and traditional motifs</p>
+                        
+                        <div class="experience-meta">
+                            <div class="experience-duration">
+                                <i class="fas fa-clock"></i>
+                                <span>2-3 hours</span>
+                            </div>
+                            <div class="experience-price">₹1,200/person</div>
+                        </div>
+                        
+                        <div class="experience-tags">
+                            <span class="tag">Traditional Art</span>
+                            <span class="tag">Natural Colors</span>
+                            <span class="tag">Cultural Expression</span>
+                        </div>
+                        
+                        <div class="experience-actions">
+                            <button class="action-btn" onclick="viewDetails('sohrai-painting')">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                            <button class="action-btn" onclick="bookExperience('sohrai-painting')">
+                                <i class="fas fa-calendar-plus"></i> Book
+                            </button>
+                            <button class="action-btn" onclick="shareExperience('sohrai-painting')">
+                                <i class="fas fa-share"></i> Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="experience-card">
+                    <div class="experience-image">
+                        <img src="https://tehelka.com/media/2022/06/Deepanwita-kumhar-9.jpg" alt="Traditional Pottery Making">
+                        <div class="experience-overlay">
+                            <button class="btn btn-outline" onclick="bookExperience('pottery-making')">Book Now</button>
+                        </div>
+                    </div>
+                    <div class="experience-content">
+                        <h3>Traditional Pottery Making</h3>
+                        <p>Learn the ancient art of pottery making using traditional techniques and local clay</p>
+                        
+                        <div class="experience-meta">
+                            <div class="experience-duration">
+                                <i class="fas fa-clock"></i>
+                                <span>4-5 hours</span>
+                            </div>
+                            <div class="experience-price">₹2,200/person</div>
+                        </div>
+                        
+                        <div class="experience-tags">
+                            <span class="tag">Traditional Pottery</span>
+                            <span class="tag">Clay Work</span>
+                            <span class="tag">Ancient Techniques</span>
+                        </div>
+                        
+                        <div class="experience-actions">
+                            <button class="action-btn" onclick="viewDetails('pottery-making')">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                            <button class="action-btn" onclick="bookExperience('pottery-making')">
+                                <i class="fas fa-calendar-plus"></i> Book
+                            </button>
+                            <button class="action-btn" onclick="shareExperience('pottery-making')">
+                                <i class="fas fa-share"></i> Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Eco-Trail Adventures -->
+        <section class="experience-category">
+            <div class="category-header">
+                <h2>Eco-Trail Adventures</h2>
+                <p>Explore Jharkhand's pristine forests with tribal guides who share traditional ecological knowledge</p>
+            </div>
+            
+            <div class="experiences-grid">
+                <div class="experience-card">
+                    <div class="experience-image">
+                        <img src="https://boldoutline.in/wp-content/uploads/2023/08/pexels-jmtphotography-3680119-min-scaled.jpg" alt="Forest Trekking">
+                        <div class="experience-overlay">
+                            <button class="btn btn-outline" onclick="bookExperience('forest-trekking')">Book Now</button>
+                        </div>
+                    </div>
+                    <div class="experience-content">
+                        <h3>Guided Forest Trekking</h3>
+                        <p>Explore dense forests with tribal guides who share knowledge about local flora, fauna, and medicinal plants</p>
+                        
+                        <div class="experience-meta">
+                            <div class="experience-duration">
+                                <i class="fas fa-clock"></i>
+                                <span>5-6 hours</span>
+                            </div>
+                            <div class="experience-price">₹2,500/person</div>
+                        </div>
+                        
+                        <div class="experience-tags">
+                            <span class="tag">Eco Tourism</span>
+                            <span class="tag">Nature Trails</span>
+                            <span class="tag">Tribal Knowledge</span>
+                        </div>
+                        
+                        <div class="experience-actions">
+                            <button class="action-btn" onclick="viewDetails('forest-trekking')">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                            <button class="action-btn" onclick="bookExperience('forest-trekking')">
+                                <i class="fas fa-calendar-plus"></i> Book
+                            </button>
+                            <button class="action-btn" onclick="shareExperience('forest-trekking')">
+                                <i class="fas fa-share"></i> Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="experience-card">
+                    <div class="experience-image">
+                        <img src="https://content.jdmagicbox.com/comp/def_content_category/bird-sanctuary/dbdccce2bf-bird-sanctuary-4-dwhim.jpg" alt="Bird Watching">
+                        <div class="experience-overlay">
+                            <button class="btn btn-outline" onclick="bookExperience('bird-watching')">Book Now</button>
+                        </div>
+                    </div>
+                    <div class="experience-content">
+                        <h3>Bird Watching Safari</h3>
+                        <p>Discover diverse bird species with expert guides in Jharkhand's rich avian habitats</p>
+                        
+                        <div class="experience-meta">
+                            <div class="experience-duration">
+                                <i class="fas fa-clock"></i>
+                                <span>3-4 hours</span>
+                            </div>
+                            <div class="experience-price">₹1,800/person</div>
+                        </div>
+                        
+                        <div class="experience-tags">
+                            <span class="tag">Bird Watching</span>
+                            <span class="tag">Wildlife</span>
+                            <span class="tag">Photography</span>
+                        </div>
+                        
+                        <div class="experience-actions">
+                            <button class="action-btn" onclick="viewDetails('bird-watching')">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                            <button class="action-btn" onclick="bookExperience('bird-watching')">
+                                <i class="fas fa-calendar-plus"></i> Book
+                            </button>
+                            <button class="action-btn" onclick="shareExperience('bird-watching')">
+                                <i class="fas fa-share"></i> Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="experience-card">
+                    <div class="experience-image">
+                        <img src="https://captureatrip-cms-storage.s3.ap-south-1.amazonaws.com/Rejuvenating_Bath_at_the_Natural_Pool_in_Hundru_Waterfall_1985307590.webp" alt="Waterfall Exploration">
+                        <div class="experience-overlay">
+                            <button class="btn btn-outline" onclick="bookExperience('waterfall-exploration')">Book Now</button>
+                        </div>
+                    </div>
+                    <div class="experience-content">
+                        <h3>Waterfall Exploration Trail</h3>
+                        <p>Hike to hidden waterfalls while learning about water conservation and local ecology</p>
+                        
+                        <div class="experience-meta">
+                            <div class="experience-duration">
+                                <i class="fas fa-clock"></i>
+                                <span>4-5 hours</span>
+                            </div>
+                            <div class="experience-price">₹2,200/person</div>
+                        </div>
+                        
+                        <div class="experience-tags">
+                            <span class="tag">Waterfalls</span>
+                            <span class="tag">Hiking</span>
+                            <span class="tag">Water Conservation</span>
+                        </div>
+                        
+                        <div class="experience-actions">
+                            <button class="action-btn" onclick="viewDetails('waterfall-exploration')">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                            <button class="action-btn" onclick="bookExperience('waterfall-exploration')">
+                                <i class="fas fa-calendar-plus"></i> Book
+                            </button>
+                            <button class="action-btn" onclick="shareExperience('waterfall-exploration')">
+                                <i class="fas fa-share"></i> Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cultural Festivals -->
+        <section class="experience-category">
+            <div class="category-header">
+                <h2>Cultural Festivals</h2>
+                <p>Participate in traditional tribal festivals and cultural celebrations throughout the year</p>
+            </div>
+            
+            <div class="experiences-grid">
+                <div class="experience-card">
+                    <div class="experience-image">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhy2gaIPZ2cmLeu57D-7BVF3Zb-739hZqb_0Z6zCdClZyVX1o2dH3_q5Iy24Jo4aHyWP-s-ZROjcSuEvx0mg8iqUFNeg7RFEhyBPq8VM4fcaaOHs2Nj3Y9M1tgPsA_vJ-XTCK7m57Gv4t4/s1600/Sarhul-Festival-Jharkhand.jpg" alt="Sarhul Festival">
+                        <div class="experience-overlay">
+                            <button class="btn btn-outline" onclick="bookExperience('sarhul-festival')">Book Now</button>
+                        </div>
+                    </div>
+                    <div class="experience-content">
+                        <h3>Sarhul Festival Celebration</h3>
+                        <p>Join the spring festival celebration with traditional dances, music, and rituals</p>
+                        
+                        <div class="experience-meta">
+                            <div class="experience-duration">
+                                <i class="fas fa-clock"></i>
+                                <span>Full Day</span>
+                            </div>
+                            <div class="experience-price">₹3,000/person</div>
+                        </div>
+                        
+                        <div class="experience-tags">
+                            <span class="tag">Spring Festival</span>
+                            <span class="tag">Traditional Dance</span>
+                            <span class="tag">Community Celebration</span>
+                        </div>
+                        
+                        <div class="experience-actions">
+                            <button class="action-btn" onclick="viewDetails('sarhul-festival')">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                            <button class="action-btn" onclick="bookExperience('sarhul-festival')">
+                                <i class="fas fa-calendar-plus"></i> Book
+                            </button>
+                            <button class="action-btn" onclick="shareExperience('sarhul-festival')">
+                                <i class="fas fa-share"></i> Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="experience-card">
+                    <div class="experience-image">
+                        <img src="https://indroyc.com/wp-content/uploads/2012/09/karma-celebrations.jpg" alt="Karma Festival">
+                        <div class="experience-overlay">
+                            <button class="btn btn-outline" onclick="bookExperience('karma-festival')">Book Now</button>
+                        </div>
+                    </div>
+                    <div class="experience-content">
+                        <h3>Karma Festival Experience</h3>
+                        <p>Witness the harvest festival with traditional songs, dances, and cultural performances</p>
+                        
+                        <div class="experience-meta">
+                            <div class="experience-duration">
+                                <i class="fas fa-clock"></i>
+                                <span>Full Day</span>
+                            </div>
+                            <div class="experience-price">₹2,800/person</div>
+                        </div>
+                        
+                        <div class="experience-tags">
+                            <span class="tag">Harvest Festival</span>
+                            <span class="tag">Traditional Music</span>
+                            <span class="tag">Cultural Performance</span>
+                        </div>
+                        
+                        <div class="experience-actions">
+                            <button class="action-btn" onclick="viewDetails('karma-festival')">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                            <button class="action-btn" onclick="bookExperience('karma-festival')">
+                                <i class="fas fa-calendar-plus"></i> Book
+                            </button>
+                            <button class="action-btn" onclick="shareExperience('karma-festival')">
+                                <i class="fas fa-share"></i> Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="experience-card">
+                    <div class="experience-image">
+                        <img src="https://images.bhaskarassets.com/thumb/1200x900/web2images/521/2023/01/14/2_1673673818.jpg" alt="Tusu Festival">
+                        <div class="experience-overlay">
+                            <button class="btn btn-outline" onclick="bookExperience('tusu-festival')">Book Now</button>
+                        </div>
+                    </div>
+                    <div class="experience-content">
+                        <h3>Tusu Festival Celebration</h3>
+                        <p>Participate in the winter festival with traditional rituals, music, and community feasts</p>
+                        
+                        <div class="experience-meta">
+                            <div class="experience-duration">
+                                <i class="fas fa-clock"></i>
+                                <span>Full Day</span>
+                            </div>
+                            <div class="experience-price">₹2,500/person</div>
+                        </div>
+                        
+                        <div class="experience-tags">
+                            <span class="tag">Winter Festival</span>
+                            <span class="tag">Traditional Rituals</span>
+                            <span class="tag">Community Feast</span>
+                        </div>
+                        
+                        <div class="experience-actions">
+                            <button class="action-btn" onclick="viewDetails('tusu-festival')">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                            <button class="action-btn" onclick="bookExperience('tusu-festival')">
+                                <i class="fas fa-calendar-plus"></i> Book
+                            </button>
+                            <button class="action-btn" onclick="shareExperience('tusu-festival')">
+                                <i class="fas fa-share"></i> Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Highlights -->
+        <section class="experience-highlights">
+            <h2>Why Choose Our Cultural Experiences?</h2>
+            <div class="highlights-grid">
+                <div class="highlight-item">
+                    <i class="fas fa-users"></i>
+                    <h4>Authentic Local Guides</h4>
+                    <p>Learn from tribal community members and local artisans</p>
+                </div>
+                <div class="highlight-item">
+                    <i class="fas fa-leaf"></i>
+                    <h4>Eco-Friendly Practices</h4>
+                    <p>All experiences promote sustainable tourism and environmental conservation</p>
+                </div>
+                <div class="highlight-item">
+                    <i class="fas fa-heart"></i>
+                    <h4>Community Support</h4>
+                    <p>Your participation directly supports local tribal communities</p>
+                </div>
+                <div class="highlight-item">
+                    <i class="fas fa-certificate"></i>
+                    <h4>Certified Experiences</h4>
+                    <p>All activities are certified for quality and authenticity</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Booking Section -->
+        <section class="booking-section">
+            <h2>Book Your Cultural Experience Today</h2>
+            <p>Choose from our range of authentic tribal experiences and create unforgettable memories</p>
+            
+            <div class="booking-form">
+                <input type="date" placeholder="Select Date" id="experienceDate">
+                <select id="experienceType">
+                    <option value="">Select Experience Type</option>
+                    <option value="cuisine">Tribal Cuisine</option>
+                    <option value="craft">Art & Craft</option>
+                    <option value="eco-trail">Eco-Trail Adventures</option>
+                    <option value="festival">Cultural Festivals</option>
+                </select>
+                <select id="participants">
+                    <option value="">Number of Participants</option>
+                    <option value="1">1 Person</option>
+                    <option value="2">2 People</option>
+                    <option value="3">3 People</option>
+                    <option value="4">4+ People</option>
+                </select>
+                <button class="btn btn-primary" onclick="quickBook()">
+                    <i class="fas fa-search"></i> Find Experiences
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Floating Interface Components -->
+    <div class="floating-interface">
+        <button class="floating-btn voice-assistant" id="voiceAssistant" title="Voice Assistant (Ctrl+K)">
+            <i class="fas fa-microphone"></i>
+        </button>
+        <button class="floating-btn chatbot" id="chatbot" title="Chatbot (Ctrl+J)">
+            <i class="fas fa-comments"></i>
+        </button>
+        <button class="floating-btn eco-points" id="ecoPoints" title="Eco Points (Ctrl+E)">
+            <i class="fas fa-leaf"></i>
+            <span class="badge" id="ecoPointsBadge">0</span>
+        </button>
+        <button class="floating-btn social-hub" id="socialHub" title="Travel Social Hub (Ctrl+B)">
+            <i class="fas fa-users"></i>
+        </button>
+        <button class="floating-btn sos-emergency" id="sosEmergency" title="SOS Emergency">
+            <i class="fas fa-exclamation-triangle"></i>
+        </button>
+    </div>
+
+    <!-- Mouse Trail Effect -->
+    <canvas id="mouseTrail" class="mouse-trail"></canvas>
+
+    <script src="script.js"></script>
+    <script>
+        function bookExperience(experienceId) {
+            showNotification(`Booking ${experienceId.replace('-', ' ')} experience...`, 'info');
+            setTimeout(() => {
+                showNotification('Experience booked successfully! You will receive confirmation details shortly.', 'success');
+                addEcoPoints(25, `Booked ${experienceId.replace('-', ' ')} experience`);
+            }, 2000);
+        }
+
+        function viewDetails(experienceId) {
+            const experiences = {
+                'tribal-cooking': 'Learn traditional tribal cooking methods using local ingredients and ancient techniques passed down through generations.',
+                'handia-making': 'Discover the art of making Handia, the traditional rice beer, using natural fermentation methods.',
+                'forest-foraging': 'Explore the forest with tribal guides to identify edible wild foods and medicinal plants.',
+                'bamboo-craft': 'Master the traditional bamboo weaving techniques used by tribal artisans for centuries.',
+                'sohrai-painting': 'Create traditional Sohrai wall paintings using natural colors and traditional motifs.',
+                'pottery-making': 'Learn the ancient art of pottery making using traditional wheel techniques and local clay.',
+                'forest-trekking': 'Guided forest exploration with tribal guides sharing ecological knowledge and traditional wisdom.',
+                'bird-watching': 'Discover diverse bird species in Jharkhand\'s rich avian habitats with expert guides.',
+                'waterfall-exploration': 'Hike to hidden waterfalls while learning about water conservation and local ecology.',
+                'sarhul-festival': 'Join the spring festival celebration with traditional dances, music, and community rituals.',
+                'karma-festival': 'Witness the harvest festival with traditional songs, dances, and cultural performances.',
+                'tusu-festival': 'Participate in the winter festival with traditional rituals, music, and community feasts.'
+            };
+            
+            const description = experiences[experienceId];
+            if (description) {
+                showNotification(`Details: ${description}`, 'info');
+                addEcoPoints(5, `Viewed details for ${experienceId.replace('-', ' ')}`);
+            }
+        }
+
+        function shareExperience(experienceId) {
+            showNotification(`Sharing ${experienceId.replace('-', ' ')} experience with travel community...`, 'info');
+            addEcoPoints(10, `Shared ${experienceId.replace('-', ' ')} experience`);
+        }
+
+        function quickBook() {
+            const date = document.getElementById('experienceDate').value;
+            const type = document.getElementById('experienceType').value;
+            const participants = document.getElementById('participants').value;
+            
+            if (!date || !type || !participants) {
+                showNotification('Please fill in all fields to find experiences', 'error');
+                return;
+            }
+            
+            showNotification(`Searching for ${type} experiences for ${participants} people on ${date}...`, 'info');
+            setTimeout(() => {
+                showNotification(`Found 8 ${type} experiences available for your selected date!`, 'success');
+                addEcoPoints(15, 'Searched for cultural experiences');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Itinerary Planner - Jharkhand Tourism</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .itinerary-hero {
+            background: linear-gradient(135deg, #2D5A27, #4A7C59);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+        
+        .planner-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .planner-steps {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            gap: 2rem;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: #f8f9fa;
+            border-radius: 25px;
+            font-weight: 500;
+            color: #6c757d;
+            transition: all 0.3s ease;
+        }
+        
+        .step.active {
+            background: #2D5A27;
+            color: white;
+        }
+        
+        .step.completed {
+            background: #28a745;
+            color: white;
+        }
+        
+        .planner-form {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #2D5A27;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2D5A27;
+        }
+        
+        .activity-selector {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .activity-option {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .activity-option:hover {
+            border-color: #2D5A27;
+            transform: translateY(-2px);
+        }
+        
+        .activity-option.selected {
+            border-color: #2D5A27;
+            background: #f0f8f0;
+        }
+        
+        .activity-option i {
+            font-size: 2rem;
+            color: #4A7C59;
+            margin-bottom: 0.5rem;
+        }
+        
+        .itinerary-preview {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+        
+        .day-schedule {
+            border-left: 4px solid #4A7C59;
+            padding-left: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .schedule-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .ai-suggestions {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .suggestion-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1rem;
+            margin: 1rem 0;
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-mountain"></i>
+                <span>Jharkhand Tourism</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="itinerary.html" class="active">Itinerary</a></li>
+                <li><a href="experiences.html">Experiences</a></li>
+                <li><a href="attractions.html">Attractions</a></li>
+                <li><a href="seasonal-guide.html">Seasonal Guide</a></li>
+                <li><a href="explore.html">Explore</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="itinerary-hero">
+        <div class="container">
+            <h1 class="hero-title">Smart Itinerary Planner</h1>
+            <p class="hero-subtitle">Plan your perfect Jharkhand adventure with AI-powered recommendations and eco-friendly options</p>
+        </div>
+    </section>
+
+    <!-- Planner Steps -->
+    <div class="planner-container">
+        <div class="planner-steps">
+            <div class="step active" id="step1">
+                <span class="step-number">1</span>
+                <span>Basic Info</span>
+            </div>
+            <div class="step" id="step2">
+                <span class="step-number">2</span>
+                <span>Activities</span>
+            </div>
+            <div class="step" id="step3">
+                <span class="step-number">3</span>
+                <span>Preview</span>
+            </div>
+        </div>
+
+        <!-- Step 1: Basic Information -->
+        <div class="planner-form" id="basicInfoForm">
+            <h2>Basic Information</h2>
+            <form id="basicInfo">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="travelDates">Travel Dates</label>
+                        <input type="date" id="startDate" required>
+                        <input type="date" id="endDate" required style="margin-top: 0.5rem;">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="travelers">Number of Travelers</label>
+                        <select id="travelers" required>
+                            <option value="">Select travelers</option>
+                            <option value="1">1 Traveler</option>
+                            <option value="2">2 Travelers</option>
+                            <option value="3">3 Travelers</option>
+                            <option value="4">4 Travelers</option>
+                            <option value="5+">5+ Travelers</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="budget">Budget Range</label>
+                        <select id="budget" required>
+                            <option value="">Select budget</option>
+                            <option value="low">₹5,000 - ₹15,000</option>
+                            <option value="medium">₹15,000 - ₹30,000</option>
+                            <option value="high">₹30,000+</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="interests">Travel Interests</label>
+                        <select id="interests" required>
+                            <option value="">Select interests</option>
+                            <option value="nature">Nature & Wildlife</option>
+                            <option value="culture">Culture & Heritage</option>
+                            <option value="adventure">Adventure & Sports</option>
+                            <option value="spiritual">Spiritual & Religious</option>
+                            <option value="mixed">Mixed Interests</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="specialRequests">Special Requests</label>
+                    <textarea id="specialRequests" rows="3" placeholder="Any special requirements, dietary restrictions, accessibility needs, etc."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    Continue to Activities <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Step 2: Activity Selection -->
+        <div class="planner-form" id="activityForm" style="display: none;">
+            <h2>Select Your Activities</h2>
+            
+            <div class="activity-selector">
+                <h3>Nature & Eco Activities</h3>
+                <div class="activity-grid">
+                    <div class="activity-option" data-activity="waterfall-tour">
+                        <i class="fas fa-water"></i>
+                        <h4>Waterfall Tour</h4>
+                        <p>Hundru & Jonha Falls</p>
+                        <small>₹2,000/person</small>
+                    </div>
+                    <div class="activity-option" data-activity="wildlife-safari">
+                        <i class="fas fa-paw"></i>
+                        <h4>Wildlife Safari</h4>
+                        <p>Palamau Tiger Reserve</p>
+                        <small>₹3,500/person</small>
+                    </div>
+                    <div class="activity-option" data-activity="eco-trail">
+                        <i class="fas fa-hiking"></i>
+                        <h4>Eco Trail Hiking</h4>
+                        <p>Hazaribagh Sanctuary</p>
+                        <small>₹1,500/person</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="activity-selector">
+                <h3>Cultural Experiences</h3>
+                <div class="activity-grid">
+                    <div class="activity-option" data-activity="tribal-museum">
+                        <i class="fas fa-museum"></i>
+                        <h4>Tribal Museum Tour</h4>
+                        <p>Ranchi Cultural Center</p>
+                        <small>₹500/person</small>
+                    </div>
+                    <div class="activity-option" data-activity="temple-visit">
+                        <i class="fas fa-temple-hindu"></i>
+                        <h4>Temple Circuit</h4>
+                        <p>Rajrappa & Baidyanath</p>
+                        <small>₹1,200/person</small>
+                    </div>
+                    <div class="activity-option" data-activity="artisan-workshop">
+                        <i class="fas fa-palette"></i>
+                        <h4>Artisan Workshop</h4>
+                        <p>Traditional Handicrafts</p>
+                        <small>₹800/person</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="activity-selector">
+                <h3>Adventure Activities</h3>
+                <div class="activity-grid">
+                    <div class="activity-option" data-activity="rock-climbing">
+                        <i class="fas fa-mountain"></i>
+                        <h4>Rock Climbing</h4>
+                        <p>Parasnath Hills</p>
+                        <small>₹2,500/person</small>
+                    </div>
+                    <div class="activity-option" data-activity="boating">
+                        <i class="fas fa-ship"></i>
+                        <h4>Boating Experience</h4>
+                        <p>Maithon Dam</p>
+                        <small>₹1,000/person</small>
+                    </div>
+                    <div class="activity-option" data-activity="camping">
+                        <i class="fas fa-campground"></i>
+                        <h4>Eco Camping</h4>
+                        <p>Forest Campsite</p>
+                        <small>₹1,800/person</small>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" onclick="generateItinerary()">
+                Generate My Itinerary <i class="fas fa-magic"></i>
+            </button>
+        </div>
+
+        <!-- Step 3: Itinerary Preview -->
+        <div class="itinerary-preview" id="itineraryPreview" style="display: none;">
+            <h2>Your Personalized Itinerary</h2>
+            
+            <div class="itinerary-summary">
+                <div class="summary-item">
+                    <strong>Duration:</strong> <span id="duration">3 days</span>
+                </div>
+                <div class="summary-item">
+                    <strong>Total Cost:</strong> <span id="totalCost">₹15,000</span>
+                </div>
+                <div class="summary-item">
+                    <strong>Eco Points Earned:</strong> <span id="ecoPointsEarned">150 points</span>
+                </div>
+            </div>
+            
+            <div class="day-schedule">
+                <h3>Day 1: Arrival & Cultural Exploration</h3>
+                <div class="schedule-item">
+                    <div>
+                        <strong>09:00</strong> - Arrival in Ranchi
+                    </div>
+                    <div>Check-in at eco-friendly hotel</div>
+                </div>
+                <div class="schedule-item">
+                    <div>
+                        <strong>11:00</strong> - Tribal Museum Tour
+                    </div>
+                    <div>Learn about Jharkhand's rich tribal heritage</div>
+                </div>
+                <div class="schedule-item">
+                    <div>
+                        <strong>14:00</strong> - Local Lunch
+                    </div>
+                    <div>Traditional tribal cuisine experience</div>
+                </div>
+            </div>
+            
+            <div class="day-schedule">
+                <h3>Day 2: Nature & Adventure</h3>
+                <div class="schedule-item">
+                    <div>
+                        <strong>07:00</strong> - Depart for Hundru Falls
+                    </div>
+                    <div>Early morning waterfall visit</div>
+                </div>
+                <div class="schedule-item">
+                    <div>
+                        <strong>10:00</strong> - Eco Trail Hiking
+                    </div>
+                    <div>Guided nature walk with tribal guide</div>
+                </div>
+                <div class="schedule-item">
+                    <div>
+                        <strong>15:00</strong> - Artisan Workshop
+                    </div>
+                    <div>Create traditional handicrafts</div>
+                </div>
+            </div>
+            
+            <div class="day-schedule">
+                <h3>Day 3: Wildlife & Departure</h3>
+                <div class="schedule-item">
+                    <div>
+                        <strong>06:00</strong> - Wildlife Safari
+                    </div>
+                    <div>Palamau Tiger Reserve morning safari</div>
+                </div>
+                <div class="schedule-item">
+                    <div>
+                        <strong>12:00</strong> - Check-out & Departure
+                    </div>
+                    <div>Return with amazing memories</div>
+                </div>
+            </div>
+            
+            <div class="booking-actions">
+                <button class="btn btn-primary" onclick="bookItinerary()">
+                    <i class="fas fa-calendar-check"></i> Book This Itinerary
+                </button>
+                <button class="btn btn-secondary" onclick="modifyItinerary()">
+                    <i class="fas fa-edit"></i> Modify Itinerary
+                </button>
+                <button class="btn btn-outline" onclick="shareItinerary()">
+                    <i class="fas fa-share"></i> Share Itinerary
+                </button>
+            </div>
+        </div>
+
+        <!-- AI Suggestions -->
+        <div class="ai-suggestions" id="aiSuggestions" style="display: none;">
+            <h2><i class="fas fa-robot"></i> AI Recommendations</h2>
+            <div class="suggestion-item">
+                <h4>🌿 Eco-Friendly Tip</h4>
+                <p>Consider adding a tree plantation activity to earn extra eco points and contribute to Jharkhand's green initiative!</p>
+                <button class="btn btn-outline" style="color: white; border-color: white;">Add to Itinerary</button>
+            </div>
+            <div class="suggestion-item">
+                <h4>📸 Photography Opportunity</h4>
+                <p>Best time for waterfall photography is 6-8 AM. Consider adjusting your Hundru Falls visit timing!</p>
+                <button class="btn btn-outline" style="color: white; border-color: white;">Optimize Timing</button>
+            </div>
+            <div class="suggestion-item">
+                <h4>🎯 Budget Optimization</h4>
+                <p>You can save ₹2,000 by choosing group activities instead of private tours for similar experiences.</p>
+                <button class="btn btn-outline" style="color: white; border-color: white;">Optimize Budget</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Interface Components -->
+    <div class="floating-interface">
+        <button class="floating-btn voice-assistant" id="voiceAssistant" title="Voice Assistant (Ctrl+K)">
+            <i class="fas fa-microphone"></i>
+        </button>
+        <button class="floating-btn chatbot" id="chatbot" title="Chatbot (Ctrl+J)">
+            <i class="fas fa-comments"></i>
+        </button>
+        <button class="floating-btn eco-points" id="ecoPoints" title="Eco Points (Ctrl+E)">
+            <i class="fas fa-leaf"></i>
+            <span class="badge" id="ecoPointsBadge">0</span>
+        </button>
+        <button class="floating-btn social-hub" id="socialHub" title="Travel Social Hub (Ctrl+B)">
+            <i class="fas fa-users"></i>
+        </button>
+        <button class="floating-btn sos-emergency" id="sosEmergency" title="SOS Emergency">
+            <i class="fas fa-exclamation-triangle"></i>
+        </button>
+    </div>
+
+    <!-- Mouse Trail Effect -->
+    <canvas id="mouseTrail" class="mouse-trail"></canvas>
+
+    <script src="script.js"></script>
+    <script>
+        let selectedActivities = [];
+        let basicInfo = {};
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            setupItineraryPlanner();
+            setupActivitySelection();
+        });
+
+        function setupItineraryPlanner() {
+            const basicInfoForm = document.getElementById('basicInfo');
+            basicInfoForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                collectBasicInfo();
+                showStep(2);
+            });
+        }
+
+        function setupActivitySelection() {
+            const activityOptions = document.querySelectorAll('.activity-option');
+            activityOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    this.classList.toggle('selected');
+                    const activity = this.getAttribute('data-activity');
+                    
+                    if (this.classList.contains('selected')) {
+                        selectedActivities.push({
+                            id: activity,
+                            name: this.querySelector('h4').textContent,
+                            price: this.querySelector('small').textContent
+                        });
+                    } else {
+                        selectedActivities = selectedActivities.filter(a => a.id !== activity);
+                    }
+                    
+                    console.log('Selected activities:', selectedActivities);
+                });
+            });
+        }
+
+        function collectBasicInfo() {
+            basicInfo = {
+                startDate: document.getElementById('startDate').value,
+                endDate: document.getElementById('endDate').value,
+                travelers: document.getElementById('travelers').value,
+                budget: document.getElementById('budget').value,
+                interests: document.getElementById('interests').value,
+                specialRequests: document.getElementById('specialRequests').value
+            };
+            
+            addEcoPoints(10, 'Started itinerary planning');
+        }
+
+        function showStep(stepNumber) {
+            // Hide all forms
+            document.getElementById('basicInfoForm').style.display = 'none';
+            document.getElementById('activityForm').style.display = 'none';
+            document.getElementById('itineraryPreview').style.display = 'none';
+            
+            // Update step indicators
+            document.querySelectorAll('.step').forEach((step, index) => {
+                step.classList.remove('active', 'completed');
+                if (index + 1 < stepNumber) {
+                    step.classList.add('completed');
+                } else if (index + 1 === stepNumber) {
+                    step.classList.add('active');
+                }
+            });
+            
+            // Show current form
+            if (stepNumber === 2) {
+                document.getElementById('activityForm').style.display = 'block';
+            } else if (stepNumber === 3) {
+                document.getElementById('itineraryPreview').style.display = 'block';
+                document.getElementById('aiSuggestions').style.display = 'block';
+            }
+        }
+
+        function generateItinerary() {
+            if (selectedActivities.length === 0) {
+                showNotification('Please select at least one activity', 'error');
+                return;
+            }
+            
+            showNotification('AI is generating your personalized itinerary...', 'info');
+            
+            setTimeout(() => {
+                calculateItineraryDetails();
+                showStep(3);
+                showNotification('Your personalized itinerary is ready!', 'success');
+                addEcoPoints(20, 'Generated eco-friendly itinerary');
+            }, 2000);
+        }
+
+        function calculateItineraryDetails() {
+            const startDate = new Date(basicInfo.startDate);
+            const endDate = new Date(basicInfo.endDate);
+            const duration = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1;
+            
+            let totalCost = 0;
+            selectedActivities.forEach(activity => {
+                const price = parseInt(activity.price.match(/\d+/)[0]);
+                totalCost += price * parseInt(basicInfo.travelers);
+            });
+            
+            // Add accommodation cost
+            totalCost += 2000 * parseInt(basicInfo.travelers) * duration;
+            
+            const ecoPoints = selectedActivities.length * 25 + duration * 10;
+            
+            document.getElementById('duration').textContent = `${duration} days`;
+            document.getElementById('totalCost').textContent = `₹${totalCost.toLocaleString()}`;
+            document.getElementById('ecoPointsEarned').textContent = `${ecoPoints} points`;
+        }
+
+        function bookItinerary() {
+            showNotification('Processing your booking...', 'info');
+            
+            setTimeout(() => {
+                showNotification('Booking confirmed! You will receive confirmation email shortly.', 'success');
+                addEcoPoints(50, 'Booked eco-friendly itinerary');
+                
+                // Simulate redirect to payment
+                setTimeout(() => {
+                    showNotification('Redirecting to secure payment gateway...', 'info');
+                }, 1000);
+            }, 2000);
+        }
+
+        function modifyItinerary() {
+            showStep(2);
+            showNotification('You can now modify your activity selections', 'info');
+        }
+
+        function shareItinerary() {
+            const shareText = `Check out my Jharkhand itinerary: ${selectedActivities.map(a => a.name).join(', ')}`;
+            showNotification('Sharing your itinerary with travel community...', 'info');
+            addEcoPoints(15, 'Shared eco-friendly itinerary');
+        }
+
+        // Auto-populate end date when start date changes
+        document.getElementById('startDate').addEventListener('change', function() {
+            const startDate = new Date(this.value);
+            const endDate = new Date(startDate);
+            endDate.setDate(endDate.getDate() + 2); // Default 3-day trip
+            
+            document.getElementById('endDate').value = endDate.toISOString().split('T')[0];
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Jharkhand - Smart Tourism Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        .explore-hero {
+            background: linear-gradient(135deg, #2D5A27, #4A7C59);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+        
+        .explore-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .explore-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .explore-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .explore-card h3 {
+            color: #2D5A27;
+            margin-bottom: 1rem;
+        }
+        
+        .ar-vr-demo {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .ar-camera {
+            width: 100%;
+            height: 300px;
+            background: #000;
+            border-radius: 8px;
+            margin: 1rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ar-overlay {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(45, 90, 39, 0.8);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .interactive-map {
+            height: 400px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 2rem 0;
+        }
+        
+        .ai-recommendations {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .recommendation-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1rem;
+            margin: 1rem 0;
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-mountain"></i>
+                <span>Jharkhand Tourism</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="itinerary.html">Itinerary</a></li>
+                <li><a href="experiences.html">Experiences</a></li>
+                <li><a href="attractions.html">Attractions</a></li>
+                <li><a href="seasonal-guide.html">Seasonal Guide</a></li>
+                <li><a href="explore.html" class="active">Explore</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="explore-hero">
+        <div class="container">
+            <h1 class="hero-title">Explore Jharkhand</h1>
+            <p class="hero-subtitle">Discover the wonders of Jharkhand through AR/VR experiences, interactive maps, and AI-powered recommendations</p>
+        </div>
+    </section>
+
+    <!-- AR/VR Exploration Section -->
+    <section class="container">
+        <div class="section-header">
+            <h2>AR/VR Exploration</h2>
+            <p>Experience Jharkhand's landmarks in immersive virtual reality</p>
+        </div>
+        
+        <div class="ar-vr-demo">
+            <h3>Virtual Reality Camera View</h3>
+            <p>Point your camera at any Jharkhand landmark to see AR information</p>
+            
+            <div class="ar-camera" id="arCamera">
+                <div class="ar-overlay">
+                    <i class="fas fa-eye"></i> AR Mode Active
+                </div>
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; text-align: center;">
+                    <i class="fas fa-camera" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                    <p>AR Camera View</p>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">Point camera at landmarks for AR info</p>
+                </div>
+            </div>
+            
+            <div class="ar-controls">
+                <button class="btn btn-primary" onclick="startAR()">
+                    <i class="fas fa-play"></i> Start AR Experience
+                </button>
+                <button class="btn btn-secondary" onclick="showVRDemo()">
+                    <i class="fas fa-vr-cardboard"></i> VR Demo
+                </button>
+            </div>
+        </div>
+
+        <div class="explore-grid">
+            <div class="explore-card" onclick="openARExperience('waterfall')">
+                <i class="fas fa-water" style="font-size: 3rem; color: #4A7C59; margin-bottom: 1rem;"></i>
+                <h3>Waterfall AR Tour</h3>
+                <p>Experience Hundru Falls and Jonha Falls in augmented reality with 360° views and historical information.</p>
+                <div class="feature-tags">
+                    <span class="tag">360° View</span>
+                    <span class="tag">Historical Info</span>
+                </div>
+            </div>
+            
+            <div class="explore-card" onclick="openARExperience('temple')">
+                <i class="fas fa-temple-hindu" style="font-size: 3rem; color: #4A7C59; margin-bottom: 1rem;"></i>
+                <h3>Temple VR Experience</h3>
+                <p>Explore ancient temples like Rajrappa Temple and Baidyanath Temple with virtual reality immersion.</p>
+                <div class="feature-tags">
+                    <span class="tag">VR Immersion</span>
+                    <span class="tag">Cultural Heritage</span>
+                </div>
+            </div>
+            
+            <div class="explore-card" onclick="openARExperience('wildlife')">
+                <i class="fas fa-paw" style="font-size: 3rem; color: #4A7C59; margin-bottom: 1rem;"></i>
+                <h3>Wildlife Safari AR</h3>
+                <p>Take a virtual safari through Palamau Tiger Reserve and Hazaribagh Wildlife Sanctuary.</p>
+                <div class="feature-tags">
+                    <span class="tag">Virtual Safari</span>
+                    <span class="tag">Wildlife Info</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Map Section -->
+    <section class="container">
+        <div class="section-header">
+            <h2>Interactive Map of Jharkhand</h2>
+            <p>Explore eco and cultural points of interest with integrated AR features</p>
+        </div>
+        
+        <div class="interactive-map" id="jharkhandMap"></div>
+        
+        <div class="map-controls">
+            <button class="btn btn-primary" onclick="showEcoSites()">
+                <i class="fas fa-leaf"></i> Show Eco Sites
+            </button>
+            <button class="btn btn-secondary" onclick="showCulturalSites()">
+                <i class="fas fa-monument"></i> Show Cultural Sites
+            </button>
+            <button class="btn btn-outline" onclick="showAllSites()">
+                <i class="fas fa-globe"></i> Show All Sites
+            </button>
+        </div>
+    </section>
+
+    <!-- AI Recommendations Section -->
+    <section class="container">
+        <div class="ai-recommendations">
+            <h2>AI-Powered Recommendations</h2>
+            <p>Get personalized suggestions based on your preferences and trending spots</p>
+            
+            <div class="recommendation-item">
+                <h4><i class="fas fa-robot"></i> Based on your interest in waterfalls</h4>
+                <p>We recommend visiting Hundru Falls (98m high) followed by Jonha Falls. Perfect for photography and nature lovers!</p>
+                <button class="btn btn-outline" style="color: white; border-color: white;">Plan Visit</button>
+            </div>
+            
+            <div class="recommendation-item">
+                <h4><i class="fas fa-trending-up"></i> Trending this week</h4>
+                <p>Palamau Tiger Reserve is trending with 95% visitor satisfaction. Book your eco-safari now!</p>
+                <button class="btn btn-outline" style="color: white; border-color: white;">Book Safari</button>
+            </div>
+            
+            <div class="recommendation-item">
+                <h4><i class="fas fa-users"></i> Community favorites</h4>
+                <p>Tribal Museum in Ranchi is loved by 87% of cultural enthusiasts. Don't miss the traditional art workshops!</p>
+                <button class="btn btn-outline" style="color: white; border-color: white;">Join Workshop</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Interface Components (Same as homepage) -->
+    <div class="floating-interface">
+        <button class="floating-btn voice-assistant" id="voiceAssistant" title="Voice Assistant (Ctrl+K)">
+            <i class="fas fa-microphone"></i>
+        </button>
+        <button class="floating-btn chatbot" id="chatbot" title="Chatbot (Ctrl+J)">
+            <i class="fas fa-comments"></i>
+        </button>
+        <button class="floating-btn eco-points" id="ecoPoints" title="Eco Points (Ctrl+E)">
+            <i class="fas fa-leaf"></i>
+            <span class="badge" id="ecoPointsBadge">0</span>
+        </button>
+        <button class="floating-btn social-hub" id="socialHub" title="Travel Social Hub (Ctrl+B)">
+            <i class="fas fa-users"></i>
+        </button>
+        <button class="floating-btn sos-emergency" id="sosEmergency" title="SOS Emergency">
+            <i class="fas fa-exclamation-triangle"></i>
+        </button>
+    </div>
+
+    <!-- Mouse Trail Effect -->
+    <canvas id="mouseTrail" class="mouse-trail"></canvas>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initialize interactive map
+        function initializeMap() {
+            const map = L.map('jharkhandMap').setView([23.6102, 85.2799], 7);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+            
+            // Add markers for major destinations
+            const destinations = [
+                {name: 'Ranchi', lat: 23.3441, lng: 85.3096, type: 'capital'},
+                {name: 'Jamshedpur', lat: 22.8046, lng: 86.2029, type: 'industrial'},
+                {name: 'Dhanbad', lat: 23.7957, lng: 86.4304, type: 'coal'},
+                {name: 'Hazaribagh', lat: 24.0056, lng: 85.3630, type: 'hill'},
+                {name: 'Giridih', lat: 24.1856, lng: 86.3053, type: 'scenic'},
+                {name: 'Bokaro', lat: 23.6693, lng: 86.1511, type: 'steel'}
+            ];
+            
+            destinations.forEach(dest => {
+                const marker = L.marker([dest.lat, dest.lng]).addTo(map);
+                marker.bindPopup(`
+                    <h3>${dest.name}</h3>
+                    <p>Type: ${dest.type}</p>
+                    <button onclick="showDestinationAR('${dest.name}')" class="btn btn-primary">AR Experience</button>
+                `);
+            });
+        }
+        
+        function startAR() {
+            showNotification('Starting AR experience... Point camera at landmarks!', 'info');
+            document.getElementById('arCamera').style.background = 'linear-gradient(45deg, #667eea, #764ba2)';
+            addEcoPoints(10, 'Started AR exploration');
+        }
+        
+        function showVRDemo() {
+            showNotification('Loading VR demo for Jharkhand landmarks...', 'info');
+            setTimeout(() => {
+                showNotification('VR experience loaded! Put on VR headset for full immersion.', 'success');
+            }, 2000);
+        }
+        
+        function openARExperience(type) {
+            const experiences = {
+                waterfall: 'Hundru Falls AR Experience',
+                temple: 'Rajrappa Temple VR Tour',
+                wildlife: 'Palamau Tiger Reserve AR Safari'
+            };
+            showNotification(`Opening ${experiences[type]}...`, 'info');
+            addEcoPoints(15, `Used AR/VR for ${type} exploration`);
+        }
+        
+        function showDestinationAR(destination) {
+            showNotification(`Loading AR experience for ${destination}...`, 'info');
+            addEcoPoints(8, `AR exploration of ${destination}`);
+        }
+        
+        function showEcoSites() {
+            showNotification('Showing eco-friendly sites on map...', 'info');
+        }
+        
+        function showCulturalSites() {
+            showNotification('Displaying cultural heritage sites...', 'info');
+        }
+        
+        function showAllSites() {
+            showNotification('Showing all tourist sites in Jharkhand...', 'info');
+        }
+        
+        // Initialize map when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(initializeMap, 1000);
+        });
+    </script>
+</body>
+</html>
